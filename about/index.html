@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="en" data-base="/BN-Website-preview"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>About · Bharatnomy</title><meta name="description" content="Bharatnomy is an independent research firm studying India's economy as one system, combining economics, finance, law and policy."><link rel="canonical" href="https://sarveshkant2003-afk.github.io/BN-Website-preview/about/"><link rel="icon" href="/BN-Website-preview/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/BN-Website-preview/apple-touch-icon.png"><meta name="theme-color" content="#F2F3EF"><script>document.documentElement.classList.add('js');</script><link rel="stylesheet" href="/BN-Website-preview/_astro/site.CTfJH18O.css"><link rel="stylesheet" href="/BN-Website-preview/_astro/editorial.Cl0qT-N2.css"><link rel="stylesheet" href="/BN-Website-preview/_astro/400.DrEZDAEL.css"></head><body class="" data-base="/BN-Website-preview"><a class="skip" href="#main">Skip to content</a><header class="strip"><div class="lens-band" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><div class="strip-row"><a href="/BN-Website-preview/" class="strip-mark" aria-label="Bharatnomy, home"><svg class="strip-logo" viewBox="0 0 720 720" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="360" cy="360" r="360" fill="#426BD0"></circle><path fill="#fff" d="M259.5 207 346.5 207 390 282.3 346.5 357.7 303 282.3 216 433 172.5 508.4 129 433ZM216 433 303 433 346.5 357.7 390 433 346.5 508.4 259.5 508.4ZM433.5 207 520.5 207 564 282.3 520.5 357.7 477 282.3 390 433 346.5 357.7ZM390 433 477 433 520.5 357.7 564 433 520.5 508.4 433.5 508.4Z"></path></svg>BHARATNOMY</a><nav class="strip-nav" aria-label="Main"><ul><li><a href="/BN-Website-preview/research" class="label">Research</a></li><li><a href="/BN-Website-preview/datasets" class="label">Datasets</a></li><li><a href="/BN-Website-preview/dashboard" class="label">Dashboards</a></li><li><a href="/BN-Website-preview/atlas" class="label">Atlas</a></li><li><a href="/BN-Website-preview/about" class="label" aria-current="page">About<svg class="strip-underline" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><path d="M1,3.6 C18,2.2 36,4.6 55,3.1 S88,2.4 99,3.8"></path></svg></a></li><li><a href="/BN-Website-preview/careers" class="label">Careers</a></li></ul></nav><div class="strip-actions"><button class="theme-toggle label" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">◐</span><span data-theme-label>Dark</span></button><button class="strip-contents label" type="button" data-contents-toggle aria-expanded="false" aria-controls="contents">Contents</button></div></div><nav id="contents" class="contents" aria-label="Contents" hidden inert><div class="contents-head"><p class="label">BHARATNOMY · CONTENTS</p><button class="label contents-close" type="button" data-contents-close>Close</button></div><ol class="contents-list"><li><a href="/BN-Website-preview/"><span class="contents-title display">Home</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-000</span></a></li><li><a href="/BN-Website-preview/research"><span class="contents-title display">Research</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-RES</span></a></li><li><a href="/BN-Website-preview/datasets"><span class="contents-title display">Datasets</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-DATA</span></a></li><li><a href="/BN-Website-preview/dashboard"><span class="contents-title display">Dashboards</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-DASH</span></a></li><li><a href="/BN-Website-preview/atlas"><span class="contents-title display">Atlas</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-ATLAS</span></a></li><li><a href="/BN-Website-preview/about" aria-current="page"><span class="contents-title display">About</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-ABT</span></a></li><li><a href="/BN-Website-preview/careers"><span class="contents-title display">Careers</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-JOB</span></a></li></ol></nav></header><script>
+
+// -------------------------------------------------------
+// Always start a refreshed page at the top
+// -------------------------------------------------------
+
+(() => {
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+
+  const isReload = () => {
+    try {
+      return performance.getEntriesByType('navigation')[0]?.type === 'reload';
+    } catch {
+      return false;
+    }
+  };
+
+  const resetReloadScroll = () => {
+    if (!isReload()) return;
+
+    window.scrollTo(0, 0);
+
+    requestAnimationFrame(() => window.scrollTo(0, 0));
+
+    setTimeout(() => window.scrollTo(0, 0), 0);
+  };
+
+  window.addEventListener('pageshow', resetReloadScroll);
+  resetReloadScroll();
+})();
+
+
+// -------------------------------------------------------
+// Theme Toggle
+// -------------------------------------------------------
+
+(() => {
+  const KEY = 'bharatnomy-theme-v1';
+  const DAY = 24 * 60 * 60 * 1000;
+
+  const readTheme = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+
+      if (!saved || !saved.expiresAt || Date.now() >= saved.expiresAt) {
+        localStorage.removeItem(KEY);
+        return 'light';
+      }
+
+      return saved.theme === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  };
+
+  const applyTheme = (theme, persist = false) => {
+    document.documentElement.dataset.theme = theme;
+
+    document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(theme === 'dark'));
+
+      button.setAttribute(
+        'aria-label',
+        theme === 'dark'
+          ? 'Switch to light mode'
+          : 'Switch to dark mode'
+      );
+
+      const label = button.querySelector('[data-theme-label]');
+
+      if (label) {
+        label.textContent = theme === 'dark' ? 'Light' : 'Dark';
+      }
+
+      const icon = button.querySelector('.theme-toggle-icon');
+
+      if (icon) {
+        icon.textContent = theme === 'dark' ? '☀' : '◐';
+      }
+    });
+
+    if (persist) {
+      try {
+        localStorage.setItem(
+          KEY,
+          JSON.stringify({
+            theme,
+            expiresAt: Date.now() + DAY
+          })
+        );
+      } catch {}
+    }
+  };
+
+  applyTheme(readTheme());
+
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+
+    if (!(target instanceof Element)) return;
+
+    const button = target.closest('[data-theme-toggle]');
+
+    if (!button) return;
+
+    applyTheme(
+      document.documentElement.dataset.theme === 'dark'
+        ? 'light'
+        : 'dark',
+      true
+    );
+  });
+
+  window.addEventListener('storage', (event) => {
+    if (event.key === KEY) {
+      applyTheme(readTheme());
+    }
+  });
+})();
+
+
+// -------------------------------------------------------
+// Contents Menu Toggle
+// -------------------------------------------------------
+
+(() => {
+  const contents = document.getElementById('contents');
+  const toggleButton = document.querySelector('[data-contents-toggle]');
+  const closeButton = document.querySelector('[data-contents-close]');
+
+  if (!contents || !toggleButton || !closeButton) return;
+
+  const openContents = () => {
+    contents.hidden = false;
+    contents.inert = false;
+    toggleButton.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeContents = () => {
+    contents.hidden = true;
+    contents.inert = true;
+    toggleButton.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  };
+
+  toggleButton.addEventListener('click', (event) => {
+    event.preventDefault();
+
+    if (contents.hidden) {
+      openContents();
+    } else {
+      closeContents();
+    }
+  });
+
+  closeButton.addEventListener('click', (event) => {
+    event.preventDefault();
+    closeContents();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !contents.hidden) {
+      closeContents();
+    }
+  });
+
+  contents.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeContents);
+  });
+
+  // Ensure the menu always starts closed
+  closeContents();
+})();
+
+</script><main id="main"><header class="sheet page-head bleed bleed-eqt"><h1 id="ab-h" class="page-title">About</h1><div class="page-intro"><span class="sticker sticker--ink" style="--tilt:0.6deg">BN-ABT · INDEPENDENT · NON-PARTISAN</span><p class="t-lead">An independent research firm studying India's economy as one system.</p></div></header><div class="spread sheet"><section class="spread-left" aria-labelledby="ab-why"><p class="t-lead measure">Climate, energy, capital markets and public policy interact continuously. Bharatnomy studies them that way, rather than in separate silos.</p><h2 id="ab-why" class="label">Why we started</h2><p class="measure">Most research on India's economy is built to serve one audience: other specialists. We are building ours for a wider one: investors, civil servants, journalists, and anyone who wants to understand how the country actually works, not just what happened this week.</p><h2 class="label">How we think</h2><p class="measure" id="ab-heat">A heatwave is simultaneously a climate story, an energy story, an agriculture story, and a fiscal story. Research that addresses only one of those threads produces an incomplete answer. Our method puts law, economics, policy and finance in the same room on the same question, from the start of a project rather than as an afterthought.</p><p class="measure">We are independent, and we intend to stay that way. That shows up in what we choose to study, who funds it, and how plainly we are willing to write it.</p><aside class="mnote spread-note" data-leader-to="ab-heat"><span class="label mnote-label">Why five lenses?</span>Because a heat wave is also an electricity bill and a food price.</aside></section><section class="spread-right" aria-labelledby="ab-team"><h2 id="ab-team" class="label">The team</h2><div class="team"><article class="card" data-tone="clm" style="--tilt:0.6deg"><h3 class="display card-title">Srikar</h3><p class="label card-meta">Partner &amp; CEO</p><div class="card-body"><p>Trained originally in the natural sciences, with a master's degree in medical nanotechnology, before moving into policy research. Studied public policy at the University of Chicago and has since focused on qualitative, field-based research.</p></div></article><article class="card" data-tone="mac" style="--tilt:-0.8deg"><h3 class="display card-title">Kartik</h3><p class="label card-meta">Partner</p><div class="card-body"><p>Policy and social-impact professional who runs his own think-and-do tank. Previously worked with the World Bank in Washington, D.C. and with the Government of Maharashtra, and studied public policy at the University of Chicago.</p></div></article><article class="card" data-tone="eqt" style="--tilt:0.6deg"><h3 class="display card-title">Sanchit</h3><p class="label card-meta">Partner</p><div class="card-body"><p>Background in finance and wealth management, bringing a practitioner's view of capital markets and how policy decisions move money in practice, not only on paper.</p></div></article></div><p class="soft spread-young">Bharatnomy is a young firm. We think that is worth stating plainly, not hiding.</p></section></div><section class="howwe sheet bleed bleed-eqt" aria-labelledby="ab-how"><div class="howwe-text"><h2 id="ab-how" class="display t-l">Where we start, and what we check</h2><p><strong>What we bring.</strong> Multidisciplinary synthesis across law, economics, policy and finance, and a habit of grounding technical findings in India's social and cultural realities rather than treating them as abstractions.</p><p><strong>What we check independently.</strong> Commercial market mechanics and dashboard or product design sit outside our founding expertise. Both get independent review before anything reaches a reader.</p></div><figure class="howwe-fig"><svg viewBox="0 0 640 420" role="img" aria-label="Diagram: five lenses, climate, energy, macro, equity and commodities, all connected to one district."><line x1="320" y1="74.70000000000002" x2="476.9243251887003" y2="168.19000066106963" class="howwe-link"></line><line x1="320" y1="74.70000000000002" x2="416.98456662825805" y2="319.4599993389304" class="howwe-link"></line><line x1="320" y1="74.70000000000002" x2="223.01543337174195" y2="319.4599993389304" class="howwe-link"></line><line x1="320" y1="74.70000000000002" x2="163.07567481129965" y2="168.19000066106963" class="howwe-link"></line><line x1="476.9243251887003" y1="168.19000066106963" x2="416.98456662825805" y2="319.4599993389304" class="howwe-link"></line><line x1="476.9243251887003" y1="168.19000066106963" x2="223.01543337174195" y2="319.4599993389304" class="howwe-link"></line><line x1="476.9243251887003" y1="168.19000066106963" x2="163.07567481129965" y2="168.19000066106963" class="howwe-link"></line><line x1="416.98456662825805" y1="319.4599993389304" x2="223.01543337174195" y2="319.4599993389304" class="howwe-link"></line><line x1="416.98456662825805" y1="319.4599993389304" x2="163.07567481129965" y2="168.19000066106963" class="howwe-link"></line><line x1="223.01543337174195" y1="319.4599993389304" x2="163.07567481129965" y2="168.19000066106963" class="howwe-link"></line><line x1="320" y1="74.70000000000002" x2="320" y2="210" class="howwe-spoke"></line><line x1="476.9243251887003" y1="168.19000066106963" x2="320" y2="210" class="howwe-spoke"></line><line x1="416.98456662825805" y1="319.4599993389304" x2="320" y2="210" class="howwe-spoke"></line><line x1="223.01543337174195" y1="319.4599993389304" x2="320" y2="210" class="howwe-spoke"></line><line x1="163.07567481129965" y1="168.19000066106963" x2="320" y2="210" class="howwe-spoke"></line><g transform="translate(205 115)"><path d="M12.4 67.1 C13.6 70, 15.8 72.2, 25 79 M22.5 77.8 C28.7 81, 35.5 79.6, 39.9 80.7 M40.6 81.2 C43.2 84.2, 45.2 85.3, 48.8 89.2 M48.2 88.8 C51.7 93, 53.3 96, 56.7 99.8 M56.5 99.4 C62.6 105.6, 66.7 111.1, 69.7 111.8 M70.9 112.2 C74.9 115.1, 78.6 115.4, 81.5 117 M82.5 118.4 C82.3 119, 83 122, 82.8 126.1 M83.3 126.9 C84.8 130.3, 88.7 131.6, 93.3 136.8 M92.4 138.1 C95 138.7, 97.6 138.3, 102 139.3 M101.1 138 C103.4 140.4, 106 141.7, 109.1 144.5 M108.9 143.4 C110.1 147.8, 112.2 150.9, 112.9 155.3 M114.8 155.9 C119.6 157.6, 125 157.3, 128.4 161.3 M128.7 159.6 C132.1 162.5, 135 164.8, 137.7 167.2 M136.9 167.6 C138.4 168.1, 140.6 168.9, 142.7 169.2 M141.7 169.2 C143.8 173.2, 147.5 176.9, 148.4 180.1 M148.8 180.8 C150.8 182.4, 153.3 183.2, 154.5 183.9 M153.4 185 C158 184.2, 162.6 184.8, 169.5 183.1 M167.4 182.7 C169.9 178.4, 172.5 176.1, 175.6 168.8 M176.2 168.9 C177.8 170.1, 180.3 172, 181.5 172.5 M181.1 173.1 C183 171.5, 185.2 171.8, 188.7 170.4 M188.9 170.2 C190.6 169.1, 193 167.5, 196.5 165.2 M197.7 165.2 C202.2 155.1, 205.6 147.3, 212.1 132.4 M211.8 134 C213.2 133, 214.1 132.2, 215.6 131.6 M216.4 132.2 C216.5 130.2, 216.6 127.7, 218.4 123 M218.2 122.5 C216 120.5, 213 116.5, 211.3 112.6 M211.7 112.1 C206.6 109.4, 204.5 105.9, 196.4 97.9 M196.6 99.6 C198.7 98.5, 199.3 97.2, 202.5 94.1 M201 93.5 C202.5 89.1, 204.8 82.3, 205.8 73.7 M205.8 72.7 C203.2 68.3, 197.3 62, 192.3 49.9 M192.6 51.2 C191.5 50.9, 190 50.9, 187.3 49.7 M188.1 50 C189.9 45.2, 190.9 41.1, 193.3 39.5 M192.5 39.7 C194.5 37.8, 197.3 35.5, 200.8 33.1 M200.5 32.9 C199.5 31.8, 199.7 29.9, 196.4 25.6 M196.3 26 C197 24.4, 196.7 22.2, 197.5 19.9 M198 19.7 C196.3 18.1, 196.3 15.3, 193.6 12.5 M193.2 11.9 C190 11.8, 185.3 11, 183.2 10.5 M182.5 9.8 C181.8 10.4, 181.1 11.2, 180 12.2 M180 11.3 C175.5 11.4, 171.8 11, 163.6 9.6 M164.2 9.1 C161.9 8.2, 158.6 6.6, 156.8 6.3 M157.2 6.6 C155.2 9.7, 154.8 13.3, 154.2 16.5 M154.7 16.6 C151.4 16.4, 149.1 15.7, 144.3 14.2 M144.4 15.1 C142.4 17.1, 139.7 21.5, 138.3 22.2 M138.1 23.5 C132 22.3, 126.3 23.8, 124.7 23.3 M123.5 24.2 C122.3 22.8, 121.2 22.7, 118.9 21.4 M119.1 22.2 C115.7 23.5, 113.1 27, 110.1 29.9 M110 29.1 C110.4 32.6, 111.1 37.5, 112.7 41.5 M111 42.2 C103.7 40.9, 94.7 41.9, 88.2 41.2 M87.2 41.3 C85.4 42.2, 83.9 43.6, 82 45.2 M81.8 45.1 C80.6 45, 79.2 43.9, 75.6 42.4 M75.9 42.1 C74.5 43.5, 72.2 43.5, 66.3 42.9 M67.6 43.1 C60.8 41.9, 56.1 39, 50.9 36.4 M50.7 36.4 C45.9 37.7, 43.1 38.7, 39 39 M37.7 39.3 C39.1 46.6, 38.9 51, 41 55.4 M40.9 54.8 C36.2 54.8, 33 56.6, 29.7 56.1 M29.4 55.5 C23.9 58.5, 16 64.2, 12.5 66 M11.7 66.8 C11.7 66.8, 11.7 66.8, 11.7 66.8" class="howwe-district"></path></g><text x="320" y="214" text-anchor="middle" class="howwe-dlabel">ONE DISTRICT</text><g><circle cx="320" cy="74.70000000000002" r="34" style="fill:var(--lens-clm)" class="howwe-fill"></circle><path d="M315.4 40.7 C321.4 39.3, 329 41, 334.5 44.1 C340 47.2, 345.2 53.4, 348.2 59.4 C351.2 65.3, 353.5 73.4, 352.7 80 C352 86.6, 348.3 94.4, 343.6 99.2 C339 104, 331 107.9, 324.7 109 C318.4 110.1, 311.1 109, 305.6 105.9 C300.1 102.7, 294.6 96.2, 291.7 90.1 C288.8 83.9, 287.3 75.7, 288.1 69.3 C288.8 62.8, 291.6 56.1, 296.3 51.3 C301 46.6, 312.6 42.1, 316.2 40.5 C319.8 39, 317.8 41.4, 317.9 42.1 M322.8 39.8 C328.9 40.1, 335.7 45.6, 340.7 49.9 C345.6 54.2, 351.1 59.3, 352.5 65.7 C353.9 72.1, 351.7 82.2, 349.1 88.4 C346.5 94.6, 342.5 99.3, 337.2 102.9 C331.9 106.4, 323.5 110.2, 317.3 109.7 C311.1 109.3, 304.9 104.5, 300.1 100.1 C295.2 95.7, 289.9 89.6, 288.3 83.3 C286.7 77, 287.9 68.5, 290.4 62.4 C292.9 56.2, 298.1 50.4, 303.4 46.6 C308.7 42.9, 319.1 40.9, 322.3 40 C325.5 39.1, 322.3 40.6, 322.4 41.3" class="howwe-ring"></path><text x="320" y="78.70000000000002" text-anchor="middle" class="howwe-label">CLIMATE</text></g><g><circle cx="476.9243251887003" cy="168.19000066106963" r="34" style="fill:var(--lens-eng)" class="howwe-fill"></circle><path d="M464.7 136 C470.3 133.2, 479.5 132.6, 485.6 134.3 C491.7 135.9, 497.6 140.4, 501.6 145.9 C505.5 151.3, 509 159.9, 509.5 166.7 C509.9 173.6, 507.5 181.3, 504.2 186.8 C500.9 192.4, 495.6 197.8, 489.6 200.1 C483.6 202.4, 474.5 202.5, 468.3 200.8 C462 199.1, 456.3 194.7, 452.2 189.7 C448.1 184.7, 444.1 177.3, 443.5 170.8 C443 164.2, 445.2 156.2, 448.8 150.3 C452.4 144.4, 462.4 137.8, 465.3 135.3 C468.2 132.8, 466.2 135, 466.4 135.6 M487.6 135.3 C493.5 136.8, 501.2 142.2, 505 147.9 C508.9 153.7, 511 162.7, 510.7 169.6 C510.4 176.5, 507.3 183.9, 503.2 189.3 C499.1 194.7, 492.4 199.9, 486.2 201.8 C479.9 203.8, 471.6 203.5, 465.5 200.9 C459.4 198.3, 453.1 191.8, 449.7 186.3 C446.4 180.7, 445.4 174.2, 445.4 167.8 C445.5 161.3, 446.6 152.9, 450.2 147.6 C453.8 142.3, 460.6 137.7, 467 135.9 C473.5 134, 485.4 136.3, 488.8 136.5 C492.3 136.8, 488.3 137.2, 487.9 137.5" class="howwe-ring"></path><text x="476.9243251887003" y="172.19000066106963" text-anchor="middle" class="howwe-label">ENERGY</text></g><g><circle cx="416.98456662825805" cy="319.4599993389304" r="34" style="fill:var(--lens-mac)" class="howwe-fill"></circle><path d="M424.4 285.6 C430.2 286.5, 436.7 291.7, 440.8 296.8 C444.9 301.9, 448.4 309.6, 449.1 316.2 C449.7 322.8, 447.7 330.5, 444.6 336.3 C441.6 342, 436.4 348.2, 430.7 350.9 C425 353.6, 416.8 353.9, 410.5 352.4 C404.2 350.9, 397.4 347, 393.1 342.1 C388.8 337.1, 385.5 329.3, 384.8 322.6 C384 315.9, 385.4 307.5, 388.5 301.9 C391.6 296.2, 396.5 290.9, 403.2 288.5 C409.9 286.1, 424 287.5, 428.5 287.5 C433.1 287.5, 430.7 288.1, 430.5 288.5 M412.3 285.1 C418.2 283.2, 425.9 284.6, 431.3 287.5 C436.7 290.4, 441.8 296.3, 444.8 302.3 C447.8 308.2, 449.8 316.6, 449.2 323.4 C448.5 330.2, 445.4 338.2, 441 343.2 C436.5 348.2, 428.7 352, 422.5 353.4 C416.3 354.7, 409.4 354, 403.7 351.2 C398 348.4, 391.2 342.7, 388 336.7 C384.8 330.7, 383.5 321.9, 384.4 315.1 C385.3 308.3, 389.1 300.9, 393.5 295.9 C397.9 290.9, 407.5 286.7, 410.5 285 C413.5 283.3, 411.1 284.9, 411.4 285.7" class="howwe-ring"></path><text x="416.98456662825805" y="323.4599993389304" text-anchor="middle" class="howwe-label">MACRO</text></g><g><circle cx="223.01543337174195" cy="319.4599993389304" r="34" style="fill:var(--lens-eqt)" class="howwe-fill"></circle><path d="M222.7 284.6 C228.8 284.1, 237.1 287, 242.3 291.2 C247.5 295.3, 251.9 303.3, 253.9 309.8 C256 316.3, 256.6 323.9, 254.6 330.1 C252.6 336.4, 247.3 343.1, 242 347.1 C236.8 351.1, 229.5 354.3, 223.1 354.3 C216.7 354.4, 208.7 351.5, 203.5 347.4 C198.3 343.4, 193.8 336.5, 191.9 329.8 C190 323.2, 190 314, 192.2 307.6 C194.3 301.3, 199.2 295.7, 204.8 291.9 C210.4 288.2, 222.1 286.2, 225.7 285.1 C229.4 284, 226.6 284.7, 226.6 285.3 M226.4 284.7 C232.5 284.5, 239.2 288.1, 243.9 292.7 C248.5 297.3, 252.9 305.4, 254.3 312.3 C255.6 319.2, 254.5 328.2, 252.1 334.2 C249.8 340.2, 245.6 345.1, 240.2 348.3 C234.8 351.5, 226.1 353.9, 219.6 353.4 C213.1 353, 205.6 349.8, 201 345.6 C196.4 341.4, 193.3 334.7, 192 328.1 C190.8 321.5, 191 312.3, 193.6 305.9 C196.1 299.5, 202 292.9, 207.5 289.6 C212.9 286.2, 223.2 286.3, 226.3 285.7 C229.5 285.1, 226.5 285.7, 226.2 286.1" class="howwe-ring"></path><text x="223.01543337174195" y="323.4599993389304" text-anchor="middle" class="howwe-label">EQUITY</text></g><g><circle cx="163.07567481129965" cy="168.19000066106963" r="34" style="fill:var(--lens-com)" class="howwe-fill"></circle><path d="M156.6 133.9 C162.5 132.3, 171.2 134.1, 177.1 137 C182.9 139.8, 188.4 144.9, 191.5 150.8 C194.6 156.7, 196.5 165.2, 195.7 172.2 C194.9 179.1, 190.9 187.5, 186.6 192.4 C182.3 197.4, 176 200.6, 169.7 201.9 C163.4 203.2, 154.6 203.1, 148.7 200.4 C142.9 197.6, 137.4 191.4, 134.5 185.4 C131.5 179.4, 130.3 171.3, 131.2 164.3 C132 157.4, 135 148.8, 139.6 143.7 C144.1 138.6, 155 135.3, 158.3 133.6 C161.6 132, 159.1 133.1, 159.2 133.8 M174.3 135.6 C180.1 137.6, 187.7 143.1, 191.2 148.7 C194.7 154.3, 195.7 162.3, 195.4 169.3 C195 176.2, 193.1 184.8, 189.2 190.4 C185.4 195.9, 178.6 200.9, 172.2 202.4 C165.8 204, 157 202.2, 151 199.6 C145 197, 139.8 192.4, 136.3 186.7 C132.8 181, 130 171.9, 130.1 165.2 C130.1 158.4, 132.6 151.5, 136.6 146.3 C140.6 141.1, 147.7 136, 154.3 134.1 C160.9 132.3, 172.6 135.1, 176 135.3 C179.4 135.6, 175.2 135, 174.9 135.4" class="howwe-ring"></path><text x="163.07567481129965" y="172.19000066106963" text-anchor="middle" class="howwe-label">COMMODITIES</text></g></svg><figcaption class="label soft">Five lenses on one district. Outline: Nagpur, Census 2011 boundary.</figcaption></figure></section></main><footer class="back"><div class="back-inner"><div class="back-brand"><svg class="back-logo" viewBox="0 0 720 720" width="40" height="40" aria-hidden="true" focusable="false"><circle cx="360" cy="360" r="360" fill="#426BD0"></circle><path fill="#fff" d="M259.5 207 346.5 207 390 282.3 346.5 357.7 303 282.3 216 433 172.5 508.4 129 433ZM216 433 303 433 346.5 357.7 390 433 346.5 508.4 259.5 508.4ZM433.5 207 520.5 207 564 282.3 520.5 357.7 477 282.3 390 433 346.5 357.7ZM390 433 477 433 520.5 357.7 564 433 520.5 508.4 433.5 508.4Z"></path></svg><p class="back-about">Independent, evidence-based research on India's economy, for citizens and market actors.</p><p class="back-mail"><a href="mailto:namaste@bharatnomy.com">namaste@bharatnomy.com</a><br><span class="soft">We only write when there is something real to share.</span></p></div><nav class="back-nav" aria-label="Footer"><div class="back-group"><p class="label soft">Explore</p><ul class="mono"><li><a href="/BN-Website-preview/research">Research</a></li><li><a href="/BN-Website-preview/datasets">Datasets</a></li><li><a href="/BN-Website-preview/dashboard">Dashboards</a></li><li><a href="/BN-Website-preview/atlas">Atlas</a></li></ul></div><div class="back-group"><p class="label soft">Company</p><ul class="mono"><li><a href="/BN-Website-preview/about">About</a></li><li><a href="/BN-Website-preview/careers">Careers</a></li></ul></div><div class="back-group"><p class="label soft">Data</p><ul class="mono"><li><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></li><li><a href="/BN-Website-preview/datasets#how-to-cite">How to cite</a></li><li><a href="https://github.com/Bharatnomy-in/BN-FRONT">Source repository</a></li></ul></div></nav><div class="back-base"><p class="mono soft">© 2026 Bharatnomy. We maintain no partisan political affiliation.</p><p class="stamp label"><a href="https://github.com/Bharatnomy-in/BN-FRONT/tree/fe73149161e1e78da818c30b23e78b63491b3fd8" class="stamp-link">DATA @ fe73149</a> · BUILT 01 DEC 2026</p></div><!-- the wordmark, fitted to the content width and standing on the bottom edge
+         (viewBox = the letters' own ink box at 100px: 4..487 wide, 81 tall) --><svg class="back-mark" viewBox="4 0 483 81" preserveAspectRatio="xMinYMax meet" aria-hidden="true" focusable="false"><text x="0" y="81" letter-spacing="-1.5">BHARATNOMY</text></svg></div></footer><script>
+// LeaderLine: dashed 1px ink line with an open-circle end, from a MarginNote to
+// the element it annotates. Positioned from geometry, recalculated on resize.
+// Hidden below 900px (CSS), where notes sit inline instead.
+const NS = 'http://www.w3.org/2000/svg';
+function anchor(r, side, sx, sy) {
+    switch (side) {
+        case 'left': return [r.left + sx, r.top + r.height / 2 + sy];
+        case 'right': return [r.right + sx, r.top + r.height / 2 + sy];
+        case 'top': return [r.left + r.width / 2 + sx, r.top + sy];
+        case 'bottom': return [r.left + r.width / 2 + sx, r.bottom + sy];
+        default: return [r.left + r.width / 2 + sx, r.top + r.height / 2 + sy];
+    }
+}
+function drawLeaders(root = document) {
+    const notes = Array.from(root.querySelectorAll('[data-leader-to]')).filter((n) => n.dataset.leaderTo);
+    let svg = document.getElementById('leader-layer');
+    if (!svg) {
+        svg = document.createElementNS(NS, 'svg');
+        svg.id = 'leader-layer';
+        svg.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(svg);
+    }
+    // measure the page without this layer: sized to its own height, it kept growing the page
+    svg.setAttribute('width', '0');
+    svg.setAttribute('height', '0');
+    const W = document.documentElement.scrollWidth, H = document.documentElement.scrollHeight;
+    svg.setAttribute('width', String(W));
+    svg.setAttribute('height', String(H));
+    svg.replaceChildren();
+    if (innerWidth < 900)
+        return;
+    const sx = scrollX, sy = scrollY;
+    for (const note of notes) {
+        const target = document.getElementById(note.dataset.leaderTo);
+        if (!target || note.offsetParent === null || target.getClientRects().length === 0)
+            continue;
+        if (note.closest('[data-leaders-off]'))
+            continue;
+        const nr = note.getBoundingClientRect(), tr = target.getBoundingClientRect();
+        const tc = [tr.left + tr.width / 2, tr.top + tr.height / 2];
+        const nc = [nr.left + nr.width / 2, nr.top + nr.height / 2];
+        const horizontal = tc[0] > nr.right || tc[0] < nr.left;
+        const path = document.createElementNS(NS, 'path');
+        let x2, y2;
+        if (horizontal) {
+            // Route: out of the note's first line, along the gutter beside the
+            // annotated block, then under the target's line of text to the target.
+            const right = tc[0] > nc[0];
+            const block = target.closest('p, li, figure, svg, h1, h2, h3, [data-leader-block]') ?? target;
+            const br = block.getBoundingClientRect();
+            const x1 = (right ? nr.right + 8 : nr.left - 8) + sx;
+            const y1 = nr.top + 12 + sy;
+            let gx = right ? Math.max(br.left - 14, nr.right + 16) : Math.min(br.right + 14, nr.left - 16);
+            gx += sx;
+            const at = note.dataset.leaderAt || 'bottom';
+            [x2, y2] = at === 'bottom' ? [tc[0] + sx, tr.bottom + 3 + sy] : anchor(tr, at, sx, sy);
+            path.setAttribute('d', `M${x1},${y1} H${gx} V${y2} H${x2}`);
+        }
+        else {
+            // note directly above or below: straight drop
+            const below = tc[1] > nc[1];
+            const x1 = Math.min(Math.max(tc[0], nr.left + 12), nr.right - 12) + sx;
+            const y1 = (below ? nr.bottom + 8 : nr.top - 8) + sy;
+            [x2, y2] = [tc[0] + sx, (below ? tr.top - 3 : tr.bottom + 3) + sy];
+            path.setAttribute('d', `M${x1},${y1} V${(y1 + y2) / 2} H${x2} V${y2}`);
+        }
+        path.setAttribute('class', 'leader');
+        const dot = document.createElementNS(NS, 'circle');
+        dot.setAttribute('cx', String(x2));
+        dot.setAttribute('cy', String(y2));
+        dot.setAttribute('r', '3');
+        dot.setAttribute('class', 'leader-end');
+        if (note.closest('.ground-ink')) {
+            path.classList.add('leader--inv');
+            dot.classList.add('leader--inv');
+        }
+        svg.append(path, dot);
+    }
+}
+function initLeaders() {
+    let raf = 0;
+    const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => drawLeaders()); };
+    redraw();
+    addEventListener('resize', redraw);
+    addEventListener('load', redraw);
+    document.fonts?.ready.then(redraw);
+    if ('ResizeObserver' in window)
+        new ResizeObserver(redraw).observe(document.body);
+    window.__redrawLeaders = redraw;
+}
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Entrances: 14px rise, staggered via --d set in markup.
+const rise = document.querySelectorAll('.rise');
+if (reduce || !('IntersectionObserver' in window)) {
+    rise.forEach((el) => el.classList.add('is-in'));
+}
+else {
+    const io = new IntersectionObserver((entries) => {
+        for (const e of entries)
+            if (e.isIntersecting) {
+                e.target.classList.add('is-in');
+                io.unobserve(e.target);
+            }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    rise.forEach((el) => io.observe(el));
+}
+initLeaders();
+
+    </script></body></html>

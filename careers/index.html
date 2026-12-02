@@ -1,0 +1,291 @@
+<!DOCTYPE html><html lang="en" data-base="/BN-Website-preview"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Careers · Bharatnomy</title><meta name="description" content="Bharatnomy is a young firm. Write to us and tell us what you want to work on."><link rel="canonical" href="https://sarveshkant2003-afk.github.io/BN-Website-preview/careers/"><link rel="icon" href="/BN-Website-preview/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/BN-Website-preview/apple-touch-icon.png"><meta name="theme-color" content="#F2F3EF"><script>document.documentElement.classList.add('js');</script><link rel="stylesheet" href="/BN-Website-preview/_astro/site.CTfJH18O.css"><link rel="stylesheet" href="/BN-Website-preview/_astro/editorial.Cl0qT-N2.css"><link rel="stylesheet" href="/BN-Website-preview/_astro/400.DrEZDAEL.css"></head><body class="" data-base="/BN-Website-preview"><a class="skip" href="#main">Skip to content</a><header class="strip"><div class="lens-band" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><div class="strip-row"><a href="/BN-Website-preview/" class="strip-mark" aria-label="Bharatnomy, home"><svg class="strip-logo" viewBox="0 0 720 720" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="360" cy="360" r="360" fill="#426BD0"></circle><path fill="#fff" d="M259.5 207 346.5 207 390 282.3 346.5 357.7 303 282.3 216 433 172.5 508.4 129 433ZM216 433 303 433 346.5 357.7 390 433 346.5 508.4 259.5 508.4ZM433.5 207 520.5 207 564 282.3 520.5 357.7 477 282.3 390 433 346.5 357.7ZM390 433 477 433 520.5 357.7 564 433 520.5 508.4 433.5 508.4Z"></path></svg>BHARATNOMY</a><nav class="strip-nav" aria-label="Main"><ul><li><a href="/BN-Website-preview/research" class="label">Research</a></li><li><a href="/BN-Website-preview/datasets" class="label">Datasets</a></li><li><a href="/BN-Website-preview/dashboard" class="label">Dashboards</a></li><li><a href="/BN-Website-preview/atlas" class="label">Atlas</a></li><li><a href="/BN-Website-preview/about" class="label">About</a></li><li><a href="/BN-Website-preview/careers" class="label" aria-current="page">Careers<svg class="strip-underline" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><path d="M1,3.6 C18,2.2 36,4.6 55,3.1 S88,2.4 99,3.8"></path></svg></a></li></ul></nav><div class="strip-actions"><button class="theme-toggle label" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">◐</span><span data-theme-label>Dark</span></button><button class="strip-contents label" type="button" data-contents-toggle aria-expanded="false" aria-controls="contents">Contents</button></div></div><nav id="contents" class="contents" aria-label="Contents" hidden inert><div class="contents-head"><p class="label">BHARATNOMY · CONTENTS</p><button class="label contents-close" type="button" data-contents-close>Close</button></div><ol class="contents-list"><li><a href="/BN-Website-preview/"><span class="contents-title display">Home</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-000</span></a></li><li><a href="/BN-Website-preview/research"><span class="contents-title display">Research</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-RES</span></a></li><li><a href="/BN-Website-preview/datasets"><span class="contents-title display">Datasets</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-DATA</span></a></li><li><a href="/BN-Website-preview/dashboard"><span class="contents-title display">Dashboards</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-DASH</span></a></li><li><a href="/BN-Website-preview/atlas"><span class="contents-title display">Atlas</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-ATLAS</span></a></li><li><a href="/BN-Website-preview/about"><span class="contents-title display">About</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-ABT</span></a></li><li><a href="/BN-Website-preview/careers" aria-current="page"><span class="contents-title display">Careers</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-JOB</span></a></li></ol></nav></header><script>
+
+// -------------------------------------------------------
+// Always start a refreshed page at the top
+// -------------------------------------------------------
+
+(() => {
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+
+  const isReload = () => {
+    try {
+      return performance.getEntriesByType('navigation')[0]?.type === 'reload';
+    } catch {
+      return false;
+    }
+  };
+
+  const resetReloadScroll = () => {
+    if (!isReload()) return;
+
+    window.scrollTo(0, 0);
+
+    requestAnimationFrame(() => window.scrollTo(0, 0));
+
+    setTimeout(() => window.scrollTo(0, 0), 0);
+  };
+
+  window.addEventListener('pageshow', resetReloadScroll);
+  resetReloadScroll();
+})();
+
+
+// -------------------------------------------------------
+// Theme Toggle
+// -------------------------------------------------------
+
+(() => {
+  const KEY = 'bharatnomy-theme-v1';
+  const DAY = 24 * 60 * 60 * 1000;
+
+  const readTheme = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+
+      if (!saved || !saved.expiresAt || Date.now() >= saved.expiresAt) {
+        localStorage.removeItem(KEY);
+        return 'light';
+      }
+
+      return saved.theme === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  };
+
+  const applyTheme = (theme, persist = false) => {
+    document.documentElement.dataset.theme = theme;
+
+    document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(theme === 'dark'));
+
+      button.setAttribute(
+        'aria-label',
+        theme === 'dark'
+          ? 'Switch to light mode'
+          : 'Switch to dark mode'
+      );
+
+      const label = button.querySelector('[data-theme-label]');
+
+      if (label) {
+        label.textContent = theme === 'dark' ? 'Light' : 'Dark';
+      }
+
+      const icon = button.querySelector('.theme-toggle-icon');
+
+      if (icon) {
+        icon.textContent = theme === 'dark' ? '☀' : '◐';
+      }
+    });
+
+    if (persist) {
+      try {
+        localStorage.setItem(
+          KEY,
+          JSON.stringify({
+            theme,
+            expiresAt: Date.now() + DAY
+          })
+        );
+      } catch {}
+    }
+  };
+
+  applyTheme(readTheme());
+
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+
+    if (!(target instanceof Element)) return;
+
+    const button = target.closest('[data-theme-toggle]');
+
+    if (!button) return;
+
+    applyTheme(
+      document.documentElement.dataset.theme === 'dark'
+        ? 'light'
+        : 'dark',
+      true
+    );
+  });
+
+  window.addEventListener('storage', (event) => {
+    if (event.key === KEY) {
+      applyTheme(readTheme());
+    }
+  });
+})();
+
+
+// -------------------------------------------------------
+// Contents Menu Toggle
+// -------------------------------------------------------
+
+(() => {
+  const contents = document.getElementById('contents');
+  const toggleButton = document.querySelector('[data-contents-toggle]');
+  const closeButton = document.querySelector('[data-contents-close]');
+
+  if (!contents || !toggleButton || !closeButton) return;
+
+  const openContents = () => {
+    contents.hidden = false;
+    contents.inert = false;
+    toggleButton.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeContents = () => {
+    contents.hidden = true;
+    contents.inert = true;
+    toggleButton.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  };
+
+  toggleButton.addEventListener('click', (event) => {
+    event.preventDefault();
+
+    if (contents.hidden) {
+      openContents();
+    } else {
+      closeContents();
+    }
+  });
+
+  closeButton.addEventListener('click', (event) => {
+    event.preventDefault();
+    closeContents();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !contents.hidden) {
+      closeContents();
+    }
+  });
+
+  contents.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeContents);
+  });
+
+  // Ensure the menu always starts closed
+  closeContents();
+})();
+
+</script><main id="main"><header class="sheet page-head bleed bleed-mac"><h1 class="page-title">Careers</h1><div class="page-intro"><span class="sticker sticker--ink" style="--tilt:0.6deg">BN-JOB · OPEN TO NOTES</span><p class="t-lead">Early is the best time to shape what this becomes.</p><p class="soft">We read every note. Tell us what you would want to work on.</p></div></header><div class="job sheet"><section class="card job-card" data-tone="eng" style="--tilt:-0.8deg"><h2 class="display card-title">We&#39;re building the team.</h2><p class="label card-meta">BN-JOB · Careers</p><div class="card-body"><p>Early is the best time to shape what this becomes. Bharatnomy is a young firm, which means the people who join now will have an outsized hand in what it becomes: not just the research, but how we work and what "rigorous but readable" ends up meaning in practice.</p>
+      <p>We are not running a formal hiring process yet, but we are always interested in hearing from people who think across disciplines rather than staying in one lane: economists who read policy, policy people who understand markets, researchers who can write for a reader who is not a specialist.</p>
+      <p>If that is you, tell us what you would want to work on, not just what you have done: <a href="mailto:namaste@bharatnomy.com?subject=Working%20with%20Bharatnomy">namaste@bharatnomy.com</a></p></div></section></div></main><footer class="back"><div class="back-inner"><div class="back-brand"><svg class="back-logo" viewBox="0 0 720 720" width="40" height="40" aria-hidden="true" focusable="false"><circle cx="360" cy="360" r="360" fill="#426BD0"></circle><path fill="#fff" d="M259.5 207 346.5 207 390 282.3 346.5 357.7 303 282.3 216 433 172.5 508.4 129 433ZM216 433 303 433 346.5 357.7 390 433 346.5 508.4 259.5 508.4ZM433.5 207 520.5 207 564 282.3 520.5 357.7 477 282.3 390 433 346.5 357.7ZM390 433 477 433 520.5 357.7 564 433 520.5 508.4 433.5 508.4Z"></path></svg><p class="back-about">Independent, evidence-based research on India's economy, for citizens and market actors.</p><p class="back-mail"><a href="mailto:namaste@bharatnomy.com">namaste@bharatnomy.com</a><br><span class="soft">We only write when there is something real to share.</span></p></div><nav class="back-nav" aria-label="Footer"><div class="back-group"><p class="label soft">Explore</p><ul class="mono"><li><a href="/BN-Website-preview/research">Research</a></li><li><a href="/BN-Website-preview/datasets">Datasets</a></li><li><a href="/BN-Website-preview/dashboard">Dashboards</a></li><li><a href="/BN-Website-preview/atlas">Atlas</a></li></ul></div><div class="back-group"><p class="label soft">Company</p><ul class="mono"><li><a href="/BN-Website-preview/about">About</a></li><li><a href="/BN-Website-preview/careers">Careers</a></li></ul></div><div class="back-group"><p class="label soft">Data</p><ul class="mono"><li><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></li><li><a href="/BN-Website-preview/datasets#how-to-cite">How to cite</a></li><li><a href="https://github.com/Bharatnomy-in/BN-FRONT">Source repository</a></li></ul></div></nav><div class="back-base"><p class="mono soft">© 2026 Bharatnomy. We maintain no partisan political affiliation.</p><p class="stamp label"><a href="https://github.com/Bharatnomy-in/BN-FRONT/tree/fe73149161e1e78da818c30b23e78b63491b3fd8" class="stamp-link">DATA @ fe73149</a> · BUILT 01 DEC 2026</p></div><!-- the wordmark, fitted to the content width and standing on the bottom edge
+         (viewBox = the letters' own ink box at 100px: 4..487 wide, 81 tall) --><svg class="back-mark" viewBox="4 0 483 81" preserveAspectRatio="xMinYMax meet" aria-hidden="true" focusable="false"><text x="0" y="81" letter-spacing="-1.5">BHARATNOMY</text></svg></div></footer><script>
+// LeaderLine: dashed 1px ink line with an open-circle end, from a MarginNote to
+// the element it annotates. Positioned from geometry, recalculated on resize.
+// Hidden below 900px (CSS), where notes sit inline instead.
+const NS = 'http://www.w3.org/2000/svg';
+function anchor(r, side, sx, sy) {
+    switch (side) {
+        case 'left': return [r.left + sx, r.top + r.height / 2 + sy];
+        case 'right': return [r.right + sx, r.top + r.height / 2 + sy];
+        case 'top': return [r.left + r.width / 2 + sx, r.top + sy];
+        case 'bottom': return [r.left + r.width / 2 + sx, r.bottom + sy];
+        default: return [r.left + r.width / 2 + sx, r.top + r.height / 2 + sy];
+    }
+}
+function drawLeaders(root = document) {
+    const notes = Array.from(root.querySelectorAll('[data-leader-to]')).filter((n) => n.dataset.leaderTo);
+    let svg = document.getElementById('leader-layer');
+    if (!svg) {
+        svg = document.createElementNS(NS, 'svg');
+        svg.id = 'leader-layer';
+        svg.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(svg);
+    }
+    // measure the page without this layer: sized to its own height, it kept growing the page
+    svg.setAttribute('width', '0');
+    svg.setAttribute('height', '0');
+    const W = document.documentElement.scrollWidth, H = document.documentElement.scrollHeight;
+    svg.setAttribute('width', String(W));
+    svg.setAttribute('height', String(H));
+    svg.replaceChildren();
+    if (innerWidth < 900)
+        return;
+    const sx = scrollX, sy = scrollY;
+    for (const note of notes) {
+        const target = document.getElementById(note.dataset.leaderTo);
+        if (!target || note.offsetParent === null || target.getClientRects().length === 0)
+            continue;
+        if (note.closest('[data-leaders-off]'))
+            continue;
+        const nr = note.getBoundingClientRect(), tr = target.getBoundingClientRect();
+        const tc = [tr.left + tr.width / 2, tr.top + tr.height / 2];
+        const nc = [nr.left + nr.width / 2, nr.top + nr.height / 2];
+        const horizontal = tc[0] > nr.right || tc[0] < nr.left;
+        const path = document.createElementNS(NS, 'path');
+        let x2, y2;
+        if (horizontal) {
+            // Route: out of the note's first line, along the gutter beside the
+            // annotated block, then under the target's line of text to the target.
+            const right = tc[0] > nc[0];
+            const block = target.closest('p, li, figure, svg, h1, h2, h3, [data-leader-block]') ?? target;
+            const br = block.getBoundingClientRect();
+            const x1 = (right ? nr.right + 8 : nr.left - 8) + sx;
+            const y1 = nr.top + 12 + sy;
+            let gx = right ? Math.max(br.left - 14, nr.right + 16) : Math.min(br.right + 14, nr.left - 16);
+            gx += sx;
+            const at = note.dataset.leaderAt || 'bottom';
+            [x2, y2] = at === 'bottom' ? [tc[0] + sx, tr.bottom + 3 + sy] : anchor(tr, at, sx, sy);
+            path.setAttribute('d', `M${x1},${y1} H${gx} V${y2} H${x2}`);
+        }
+        else {
+            // note directly above or below: straight drop
+            const below = tc[1] > nc[1];
+            const x1 = Math.min(Math.max(tc[0], nr.left + 12), nr.right - 12) + sx;
+            const y1 = (below ? nr.bottom + 8 : nr.top - 8) + sy;
+            [x2, y2] = [tc[0] + sx, (below ? tr.top - 3 : tr.bottom + 3) + sy];
+            path.setAttribute('d', `M${x1},${y1} V${(y1 + y2) / 2} H${x2} V${y2}`);
+        }
+        path.setAttribute('class', 'leader');
+        const dot = document.createElementNS(NS, 'circle');
+        dot.setAttribute('cx', String(x2));
+        dot.setAttribute('cy', String(y2));
+        dot.setAttribute('r', '3');
+        dot.setAttribute('class', 'leader-end');
+        if (note.closest('.ground-ink')) {
+            path.classList.add('leader--inv');
+            dot.classList.add('leader--inv');
+        }
+        svg.append(path, dot);
+    }
+}
+function initLeaders() {
+    let raf = 0;
+    const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => drawLeaders()); };
+    redraw();
+    addEventListener('resize', redraw);
+    addEventListener('load', redraw);
+    document.fonts?.ready.then(redraw);
+    if ('ResizeObserver' in window)
+        new ResizeObserver(redraw).observe(document.body);
+    window.__redrawLeaders = redraw;
+}
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Entrances: 14px rise, staggered via --d set in markup.
+const rise = document.querySelectorAll('.rise');
+if (reduce || !('IntersectionObserver' in window)) {
+    rise.forEach((el) => el.classList.add('is-in'));
+}
+else {
+    const io = new IntersectionObserver((entries) => {
+        for (const e of entries)
+            if (e.isIntersecting) {
+                e.target.classList.add('is-in');
+                io.unobserve(e.target);
+            }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    rise.forEach((el) => io.observe(el));
+}
+initLeaders();
+
+    </script></body></html>

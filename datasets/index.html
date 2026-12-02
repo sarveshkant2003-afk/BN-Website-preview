@@ -1,0 +1,630 @@
+<!DOCTYPE html><html lang="en" data-base="/BN-Website-preview"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Datasets · Bharatnomy</title><meta name="description" content="Cleaned, documented and free district-level datasets on India: 16 for Maharashtra, from temperature and rainfall to air quality, power and forests."><link rel="canonical" href="https://sarveshkant2003-afk.github.io/BN-Website-preview/datasets/"><link rel="icon" href="/BN-Website-preview/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/BN-Website-preview/apple-touch-icon.png"><meta name="theme-color" content="#F2F3EF"><script>document.documentElement.classList.add('js');</script><link rel="stylesheet" href="/BN-Website-preview/_astro/site.CTfJH18O.css"><link rel="stylesheet" href="/BN-Website-preview/_astro/400.DrEZDAEL.css"><link rel="stylesheet" href="/BN-Website-preview/_astro/_..Bu3cKc5V.css"></head><body class="" data-base="/BN-Website-preview"><a class="skip" href="#main">Skip to content</a><header class="strip"><div class="lens-band" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><div class="strip-row"><a href="/BN-Website-preview/" class="strip-mark" aria-label="Bharatnomy, home"><svg class="strip-logo" viewBox="0 0 720 720" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="360" cy="360" r="360" fill="#426BD0"></circle><path fill="#fff" d="M259.5 207 346.5 207 390 282.3 346.5 357.7 303 282.3 216 433 172.5 508.4 129 433ZM216 433 303 433 346.5 357.7 390 433 346.5 508.4 259.5 508.4ZM433.5 207 520.5 207 564 282.3 520.5 357.7 477 282.3 390 433 346.5 357.7ZM390 433 477 433 520.5 357.7 564 433 520.5 508.4 433.5 508.4Z"></path></svg>BHARATNOMY</a><nav class="strip-nav" aria-label="Main"><ul><li><a href="/BN-Website-preview/research" class="label">Research</a></li><li><a href="/BN-Website-preview/datasets" class="label" aria-current="page">Datasets<svg class="strip-underline" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><path d="M1,3.6 C18,2.2 36,4.6 55,3.1 S88,2.4 99,3.8"></path></svg></a></li><li><a href="/BN-Website-preview/dashboard" class="label">Dashboards</a></li><li><a href="/BN-Website-preview/atlas" class="label">Atlas</a></li><li><a href="/BN-Website-preview/about" class="label">About</a></li><li><a href="/BN-Website-preview/careers" class="label">Careers</a></li></ul></nav><div class="strip-actions"><button class="theme-toggle label" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">◐</span><span data-theme-label>Dark</span></button><button class="strip-contents label" type="button" data-contents-toggle aria-expanded="false" aria-controls="contents">Contents</button></div></div><nav id="contents" class="contents" aria-label="Contents" hidden inert><div class="contents-head"><p class="label">BHARATNOMY · CONTENTS</p><button class="label contents-close" type="button" data-contents-close>Close</button></div><ol class="contents-list"><li><a href="/BN-Website-preview/"><span class="contents-title display">Home</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-000</span></a></li><li><a href="/BN-Website-preview/research"><span class="contents-title display">Research</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-RES</span></a></li><li><a href="/BN-Website-preview/datasets" aria-current="page"><span class="contents-title display">Datasets</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-DATA</span></a></li><li><a href="/BN-Website-preview/dashboard"><span class="contents-title display">Dashboards</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-DASH</span></a></li><li><a href="/BN-Website-preview/atlas"><span class="contents-title display">Atlas</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-ATLAS</span></a></li><li><a href="/BN-Website-preview/about"><span class="contents-title display">About</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-ABT</span></a></li><li><a href="/BN-Website-preview/careers"><span class="contents-title display">Careers</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-JOB</span></a></li></ol></nav></header><script>
+
+// -------------------------------------------------------
+// Always start a refreshed page at the top
+// -------------------------------------------------------
+
+(() => {
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+
+  const isReload = () => {
+    try {
+      return performance.getEntriesByType('navigation')[0]?.type === 'reload';
+    } catch {
+      return false;
+    }
+  };
+
+  const resetReloadScroll = () => {
+    if (!isReload()) return;
+
+    window.scrollTo(0, 0);
+
+    requestAnimationFrame(() => window.scrollTo(0, 0));
+
+    setTimeout(() => window.scrollTo(0, 0), 0);
+  };
+
+  window.addEventListener('pageshow', resetReloadScroll);
+  resetReloadScroll();
+})();
+
+
+// -------------------------------------------------------
+// Theme Toggle
+// -------------------------------------------------------
+
+(() => {
+  const KEY = 'bharatnomy-theme-v1';
+  const DAY = 24 * 60 * 60 * 1000;
+
+  const readTheme = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+
+      if (!saved || !saved.expiresAt || Date.now() >= saved.expiresAt) {
+        localStorage.removeItem(KEY);
+        return 'light';
+      }
+
+      return saved.theme === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  };
+
+  const applyTheme = (theme, persist = false) => {
+    document.documentElement.dataset.theme = theme;
+
+    document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(theme === 'dark'));
+
+      button.setAttribute(
+        'aria-label',
+        theme === 'dark'
+          ? 'Switch to light mode'
+          : 'Switch to dark mode'
+      );
+
+      const label = button.querySelector('[data-theme-label]');
+
+      if (label) {
+        label.textContent = theme === 'dark' ? 'Light' : 'Dark';
+      }
+
+      const icon = button.querySelector('.theme-toggle-icon');
+
+      if (icon) {
+        icon.textContent = theme === 'dark' ? '☀' : '◐';
+      }
+    });
+
+    if (persist) {
+      try {
+        localStorage.setItem(
+          KEY,
+          JSON.stringify({
+            theme,
+            expiresAt: Date.now() + DAY
+          })
+        );
+      } catch {}
+    }
+  };
+
+  applyTheme(readTheme());
+
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+
+    if (!(target instanceof Element)) return;
+
+    const button = target.closest('[data-theme-toggle]');
+
+    if (!button) return;
+
+    applyTheme(
+      document.documentElement.dataset.theme === 'dark'
+        ? 'light'
+        : 'dark',
+      true
+    );
+  });
+
+  window.addEventListener('storage', (event) => {
+    if (event.key === KEY) {
+      applyTheme(readTheme());
+    }
+  });
+})();
+
+
+// -------------------------------------------------------
+// Contents Menu Toggle
+// -------------------------------------------------------
+
+(() => {
+  const contents = document.getElementById('contents');
+  const toggleButton = document.querySelector('[data-contents-toggle]');
+  const closeButton = document.querySelector('[data-contents-close]');
+
+  if (!contents || !toggleButton || !closeButton) return;
+
+  const openContents = () => {
+    contents.hidden = false;
+    contents.inert = false;
+    toggleButton.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeContents = () => {
+    contents.hidden = true;
+    contents.inert = true;
+    toggleButton.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  };
+
+  toggleButton.addEventListener('click', (event) => {
+    event.preventDefault();
+
+    if (contents.hidden) {
+      openContents();
+    } else {
+      closeContents();
+    }
+  });
+
+  closeButton.addEventListener('click', (event) => {
+    event.preventDefault();
+    closeContents();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !contents.hidden) {
+      closeContents();
+    }
+  });
+
+  contents.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeContents);
+  });
+
+  // Ensure the menu always starts closed
+  closeContents();
+})();
+
+</script><main id="main"><div class="dsx"><header class="sheet dsx-head bleed bleed-clm"><h1 class="display t-mega dsx-title">DATASETS</h1><div class="dsx-intro"><span class="sticker sticker--ink" style="--tilt:-0.8deg">16 DATASETS · MAHARASHTRA</span><p class="t-lead">Cleaned, documented and free. Every file carries its source, its method and the date we collected it.</p><p class="soft">Reliable research depends on reliable data, and reliable data on India is often the harder half of the work: scattered across sources, inconsistently defined, or simply hard to find.</p></div></header><section class="sheet dsx-drawer" aria-label="Featured datasets"><svg class="dsx-string" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0,6 C220,20 780,20 1000,6"></path></svg><div class="dsx-tags"><article class="tag" style="--tilt:0.6deg"><span class="tag-string" aria-hidden="true"></span><span class="tag-hole" aria-hidden="true"></span><p class="label tag-code">BN-DATA-CLM-001</p><h2 class="display tag-title"><a href="/BN-Website-preview/datasets/temperature">Temperature and heat by district</a></h2><p class="label tag-cover">MAHARASHTRA · 35 DISTRICTS · 1951 to 2024</p><dl class="tag-facts label"><div><dt>Columns</dt><dd class="num">22</dd></div><div><dt>Rows</dt><dd class="num">2,590</dd></div><div><dt>Formats</dt><dd>CSV · JSON · README</dd></div><div><dt>Zip</dt><dd class="num">178 KB</dd></div></dl><div class="tag-dl"><a class="btn btn--small" href="/BN-Website-preview/data/temperature/CLM_temperature-indices_1951-to-2024_MH_BNY_DIST.zip" download><span>Download zip</span><span class="btn-arrow" aria-hidden="true">↓</span></a><p class="tag-links"><a href="/BN-Website-preview/datasets/temperature">Dataset page</a><a href="/BN-Website-preview/dashboard?d=temperature">Dashboard</a></p></div></article><article class="tag" style="--tilt:-0.8deg"><span class="tag-string" aria-hidden="true"></span><span class="tag-hole" aria-hidden="true"></span><p class="label tag-code">BN-DATA-CLM-002</p><h2 class="display tag-title"><a href="/BN-Website-preview/datasets/rainfall">Rainfall and monsoon by district</a></h2><p class="label tag-cover">MAHARASHTRA · 35 DISTRICTS · 1951 to 2025</p><dl class="tag-facts label"><div><dt>Columns</dt><dd class="num">27</dd></div><div><dt>Rows</dt><dd class="num">2,625</dd></div><div><dt>Formats</dt><dd>CSV · JSON · README</dd></div><div><dt>Zip</dt><dd class="num">280 KB</dd></div></dl><div class="tag-dl"><a class="btn btn--small" href="/BN-Website-preview/data/rainfall/CLM_rainfall-indices_1951-to-2025_MH_BNY_DIST.zip" download><span>Download zip</span><span class="btn-arrow" aria-hidden="true">↓</span></a><p class="tag-links"><a href="/BN-Website-preview/datasets/rainfall">Dataset page</a><a href="/BN-Website-preview/dashboard?d=rainfall">Dashboard</a></p></div></article><article class="tag" style="--tilt:-0.8deg"><span class="tag-string" aria-hidden="true"></span><span class="tag-hole" aria-hidden="true"></span><p class="label tag-code">BN-DATA-ENV-001</p><h2 class="display tag-title"><a href="/BN-Website-preview/datasets/air-quality">Air quality days by district</a></h2><p class="label tag-cover">MAHARASHTRA · 25 DISTRICTS · 2015 to 2026</p><dl class="tag-facts label"><div><dt>Columns</dt><dd class="num">17</dd></div><div><dt>Rows</dt><dd class="num">154</dd></div><div><dt>Formats</dt><dd>CSV · JSON · README</dd></div><div><dt>Zip</dt><dd class="num">12 KB</dd></div></dl><div class="tag-dl"><a class="btn btn--small" href="/BN-Website-preview/data/air-quality/ENV_aqi-days-by-category_2015-to-2026_MH_BNY_DIST.zip" download><span>Download zip</span><span class="btn-arrow" aria-hidden="true">↓</span></a><p class="tag-links"><a href="/BN-Website-preview/datasets/air-quality">Dataset page</a><a href="/BN-Website-preview/dashboard?d=air-quality">Dashboard</a></p></div></article><article class="tag" style="--tilt:0.6deg"><span class="tag-string" aria-hidden="true"></span><span class="tag-hole" aria-hidden="true"></span><p class="label tag-code">BN-DATA-ENG-001</p><h2 class="display tag-title"><a href="/BN-Website-preview/datasets/power-stations">Power station generation and CO2</a></h2><p class="label tag-cover">MAHARASHTRA · 22 DISTRICTS · 2017-18 to 2025-26</p><dl class="tag-facts label"><div><dt>Columns</dt><dd class="num">15</dd></div><div><dt>Rows</dt><dd class="num">495</dd></div><div><dt>Formats</dt><dd>CSV · JSON · README</dd></div><div><dt>Zip</dt><dd class="num">22 KB</dd></div></dl><div class="tag-dl"><a class="btn btn--small" href="/BN-Website-preview/data/power-stations/ENG_power-station-generation-co2_2017-18-to-2025-26_MH_BNY_DIST.zip" download><span>Download zip</span><span class="btn-arrow" aria-hidden="true">↓</span></a><p class="tag-links"><a href="/BN-Website-preview/datasets/power-stations">Dataset page</a><a href="/BN-Website-preview/dashboard?d=power-stations">Dashboard</a></p></div></article><article class="tag" style="--tilt:0.6deg"><span class="tag-string" aria-hidden="true"></span><span class="tag-hole" aria-hidden="true"></span><p class="label tag-code">BN-DATA-ENV-002</p><h2 class="display tag-title"><a href="/BN-Website-preview/datasets/forest-cover">Forest cover by district</a></h2><p class="label tag-cover">MAHARASHTRA · 36 DISTRICTS · 2023</p><dl class="tag-facts label"><div><dt>Columns</dt><dd class="num">13</dd></div><div><dt>Rows</dt><dd class="num">36</dd></div><div><dt>Formats</dt><dd>CSV · JSON · README</dd></div><div><dt>Zip</dt><dd class="num">5 KB</dd></div></dl><div class="tag-dl"><a class="btn btn--small" href="/BN-Website-preview/data/forest-cover/ENV_forest-cover_2023_MH_FSI_DIST.zip" download><span>Download zip</span><span class="btn-arrow" aria-hidden="true">↓</span></a><p class="tag-links"><a href="/BN-Website-preview/datasets/forest-cover">Dataset page</a></p></div></article></div></section><section class="sheet dsx-table-sec" aria-labelledby="dsx-table-h"><div class="dsx-table-head"><h2 id="dsx-table-h" class="display t-m">All 16 datasets</h2><p class="soft">Each download is a zip with the CSV, the JSON and the README (source, method, columns). Licence: CC BY 4.0. <a href="#how-to-cite">How to cite</a>.</p></div><div class="dsx-search" role="search"><label class="dsx-search-label" for="dsx-q">What are you looking for?</label><div class="dsx-autocomplete"><svg class="dsx-search-icon" viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M12.6 12.6 17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg><input id="dsx-q" type="search" placeholder="A topic, a source or a column: rainfall, CPCB, co2_emissions…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="dsx-suggestions" aria-describedby="dsx-try" data-dsx-q><kbd class="dsx-kbd" aria-hidden="true">/</kbd><div id="dsx-suggestions" class="dsx-suggestions" role="listbox" hidden></div></div><p class="dsx-try" id="dsx-try"><span class="label soft">Try</span><button type="button" class="dsx-try-word" data-dsx-try="heat wave">heat wave</button><button type="button" class="dsx-try-word" data-dsx-try="monsoon">monsoon</button><button type="button" class="dsx-try-word" data-dsx-try="air quality">air quality</button><button type="button" class="dsx-try-word" data-dsx-try="power">power</button><button type="button" class="dsx-try-word" data-dsx-try="CO2">CO2</button><button type="button" class="dsx-try-word" data-dsx-try="solar">solar</button><button type="button" class="dsx-try-word" data-dsx-try="tap water">tap water</button><button type="button" class="dsx-try-word" data-dsx-try="forest">forest</button></p><p class="label soft dsx-count" aria-live="polite" data-dsx-count>Showing 5 of 16 datasets</p></div><div class="table-wrap"><table class="dense dsx-table" data-sortable><thead><tr><th scope="col"><button data-sort="text">Dataset</button></th><th scope="col"><button data-sort="text">Theme</button></th><th scope="col"><button data-sort="text">Period</button></th><th scope="col" class="r"><button data-sort="num">Districts</button></th><th scope="col" class="r"><button data-sort="num">Rows</button></th><th scope="col"><button data-sort="text">Source</button></th><th scope="col">Download</th></tr></thead><tbody><tr data-dsx-row data-theme="Climate" data-search="temperature and heat by district bn-data-clm-001 temperature climate climate adaptation &amp; resilience 1951 to 2024 india meteorological department (imd), pune. daily maximum and minimum temperature on a 1.0 x 1.0 degree grid (srivastava et al. 2009), 1951-2024 one row per district per year: average and extreme daily maximum and minimum temperature, hot days, heat wave days and warm nights. computed by bharatnomy from imd's daily gridded temperature; imd does not publish these indicators as a district table. clm_temperature-indices_1951-to-2024_mh_bny_dist state_ut lgd_state_code district lgd_district_code year tmax_mean_c tmin_mean_c tmax_highest_c tmin_highest_c tmin_lowest_c tmax_mean_mar_may_c tmin_mean_mar_may_c days_tmax_40c_or_more days_tmax_45c_or_more heatwave_days severe_heatwave_days warm_nights days_tmax_above_p90 nights_tmin_above_p90 decade tmax_mean_anomaly_c heatwave_days_anomaly"><td><a href="/BN-Website-preview/datasets/temperature">Temperature and heat by district</a><span class="mono soft dense-code">BN-DATA-CLM-001<a class="dsx-badge" href="/BN-Website-preview/dashboard?d=temperature">Dashboard</a><a class="dsx-badge" href="/BN-Website-preview/atlas?dataset=temperature">Atlas</a></span></td><td>Climate</td><td class="num">1951 to 2024</td><td class="num r" data-value="35">35</td><td class="num r" data-value="2590">2,590</td><td class="dsx-src">India Meteorological Department </td><td><a class="dsx-zip" href="/BN-Website-preview/data/temperature/CLM_temperature-indices_1951-to-2024_MH_BNY_DIST.zip" download>Zip · 178 KB</a></td></tr><tr data-dsx-row data-theme="Climate" data-search="rainfall and monsoon by district bn-data-clm-002 rainfall climate climate adaptation &amp; resilience 1951 to 2025 india meteorological department (imd), pune. daily rainfall on a 0.25 x 0.25 degree grid (pai et al. 2014), 1951-2025 one row per district per year: annual and seasonal rainfall with departure from normal, rainy and heavy-rain days, the wettest day and wettest 5 days, dry spells, and a drought index (spi). computed by bharatnomy from imd's daily gridded rainfall; imd does not publish these indicators as a district table. clm_rainfall-indices_1951-to-2025_mh_bny_dist state_ut lgd_state_code district lgd_district_code year rainfall_annual_mm rainfall_mar_may_mm rainfall_jun_sep_mm rainfall_oct_dec_mm rainy_days_2_5mm heavy_rain_days_64_5mm very_heavy_rain_days_115_6mm extremely_heavy_rain_days_204_5mm rx1day_mm rx5day_mm consecutive_dry_days monsoon_dry_spells_7day monsoon_longest_dry_spell_days rainfall_annual_departure_pct rainfall_mar_may_departure_pct rainfall_jun_sep_departure_pct rainfall_oct_dec_departure_pct spi_annual spi_jun_sep decade monsoon_category monsoon_drought_class"><td><a href="/BN-Website-preview/datasets/rainfall">Rainfall and monsoon by district</a><span class="mono soft dense-code">BN-DATA-CLM-002<a class="dsx-badge" href="/BN-Website-preview/dashboard?d=rainfall">Dashboard</a><a class="dsx-badge" href="/BN-Website-preview/atlas?dataset=rainfall">Atlas</a></span></td><td>Climate</td><td class="num">1951 to 2025</td><td class="num r" data-value="35">35</td><td class="num r" data-value="2625">2,625</td><td class="dsx-src">India Meteorological Department </td><td><a class="dsx-zip" href="/BN-Website-preview/data/rainfall/CLM_rainfall-indices_1951-to-2025_MH_BNY_DIST.zip" download>Zip · 280 KB</a></td></tr><tr data-dsx-row data-theme="Environment" data-search="air quality days by district bn-data-env-001 air-quality environment climate adaptation &amp; resilience 2015 to 2026 central pollution control board (cpcb), national air quality index daily bulletins (4 pm) per maharashtra district and year: how many city-days the cpcb daily aqi bulletin put the district's monitored cities in each aqi category, the share of city-days with aqi above 100, and the mean and highest aqi. pooled by bharatnomy over the cities of each district. env_aqi-days-by-category_2015-to-2026_mh_bny_dist state_ut lgd_state_code district lgd_district_code year cities city_days_reported city_days_good city_days_satisfactory city_days_moderate city_days_poor city_days_very_poor city_days_severe city_days_aqi_above_100 city_days_aqi_above_100_pct aqi_mean aqi_highest"><td><a href="/BN-Website-preview/datasets/air-quality">Air quality days by district</a><span class="mono soft dense-code">BN-DATA-ENV-001<a class="dsx-badge" href="/BN-Website-preview/dashboard?d=air-quality">Dashboard</a></span></td><td>Environment</td><td class="num">2015 to 2026</td><td class="num r" data-value="25">25</td><td class="num r" data-value="154">154</td><td class="dsx-src">Central Pollution Control Board </td><td><a class="dsx-zip" href="/BN-Website-preview/data/air-quality/ENV_aqi-days-by-category_2015-to-2026_MH_BNY_DIST.zip" download>Zip · 12 KB</a></td></tr><tr data-dsx-row data-theme="Energy" data-search="power station generation and co2 bn-data-eng-001 power-stations energy energy policy &amp; markets 2017-18 to 2025-26 central electricity authority (cea), co2 baseline database for the indian power sector, version 22.0 (1 august 2026), station rows for maharashtra every grid-connected thermal (coal, gas, oil), hydro and nuclear power station in maharashtra listed by the central electricity authority, with the district it stands in, and for each year its net generation, co2 emitted and co2 per mwh. 55 stations, 9 years. sum by district for district totals. eng_power-station-generation-co2_2017-18-to-2025-26_mh_bny_dist state_ut lgd_state_code district lgd_district_code station year capacity_mw_2026_03_31 sector owner type fuel_1 fuel_2 net_generation_gwh co2_emissions_t co2_intensity_t_per_mwh"><td><a href="/BN-Website-preview/datasets/power-stations">Power station generation and CO2</a><span class="mono soft dense-code">BN-DATA-ENG-001<a class="dsx-badge" href="/BN-Website-preview/dashboard?d=power-stations">Dashboard</a></span></td><td>Energy</td><td class="num">2017-18 to 2025-26</td><td class="num r" data-value="22">22</td><td class="num r" data-value="495">495</td><td class="dsx-src">Central Electricity Authority </td><td><a class="dsx-zip" href="/BN-Website-preview/data/power-stations/ENG_power-station-generation-co2_2017-18-to-2025-26_MH_BNY_DIST.zip" download>Zip · 22 KB</a></td></tr><tr data-dsx-row data-theme="Environment" data-search="forest cover by district bn-data-env-002 forest-cover environment climate adaptation &amp; resilience 2023 forest survey of india (fsi), moefcc, india state of forest report 2023, volume ii, table 10.x.3 of each state chapter forest cover in every maharashtra district by canopy density, from the india state of forest report 2023. forest cover = land of 1 ha or more with tree canopy density of at least 10%. env_forest-cover_2023_mh_fsi_dist state_ut lgd_state_code district lgd_district_code geographical_area_sq_km very_dense_forest_sq_km moderately_dense_forest_sq_km open_forest_sq_km forest_cover_total_sq_km forest_cover_pct_of_area change_since_2021_sq_km scrub_sq_km source_marks"><td><a href="/BN-Website-preview/datasets/forest-cover">Forest cover by district</a><span class="mono soft dense-code">BN-DATA-ENV-002<a class="dsx-badge" href="/BN-Website-preview/atlas?dataset=forest-cover">Atlas</a></span></td><td>Environment</td><td class="num">2023</td><td class="num r" data-value="36">36</td><td class="num r" data-value="36">36</td><td class="dsx-src">Forest Survey of India </td><td><a class="dsx-zip" href="/BN-Website-preview/data/forest-cover/ENV_forest-cover_2023_MH_FSI_DIST.zip" download>Zip · 5 KB</a></td></tr><tr data-dsx-row data-theme="Climate" data-search="cyclones crossing each district bn-data-clm-003 cyclones climate climate adaptation &amp; resilience 1982 to 2025 india meteorological department (imd), rsmc new delhi, best tracks of cyclonic disturbances over the north indian ocean, as cleaned in [`clm_cyclone-best-tracks_1982-to-2026_in_imd`](https://github.com/sarveshkant2003-afk/bharatnomy-data/tree/ff7d662c4206e81ed483c708cd23a4ab4c946d2c/clm_cyclone-best-tracks_1982-to-2026_in_imd/) for every district and year: how many depressions and cyclones passed over it, how many of them were at cyclone strength (or stronger) while doing so, and the strongest wind. computed by bharatnomy from imd's best tracks. clm_cyclone-crossings_1982-to-2025_mh_bny_dist state_ut lgd_state_code district lgd_district_code district_census_code year systems_crossing cyclonic_storms_crossing_34kt severe_cyclonic_storms_crossing_48kt very_severe_cyclonic_storms_crossing_64kt max_wind_over_district_kt"><td><a href="/BN-Website-preview/datasets/cyclones">Cyclones crossing each district</a><span class="mono soft dense-code">BN-DATA-CLM-003</span></td><td>Climate</td><td class="num">1982 to 2025</td><td class="num r" data-value="35">35</td><td class="num r" data-value="1540">1,540</td><td class="dsx-src">India Meteorological Department </td><td><a class="dsx-zip" href="/BN-Website-preview/data/cyclones/CLM_cyclone-crossings_1982-to-2025_MH_BNY_DIST.zip" download>Zip · 15 KB</a></td></tr><tr data-dsx-row data-theme="Climate" data-search="rainfall variability by district bn-data-clm-004 rainfall-variability climate climate adaptation &amp; resilience 1971 to 2020 india meteorological department (imd), pune. daily rainfall on a 0.25 x 0.25 degree grid (pai et al. 2014) one row per district: average yearly rainfall over 1971-2020, its standard deviation, and the coefficient of variation (how much rainfall swings from year to year). computed by bharatnomy from imd's daily gridded rainfall. clm_rainfall-variability_1971-to-2020_mh_bny_dist state_ut lgd_state_code district lgd_district_code district_census_code period rainfall_annual_mean_mm rainfall_annual_sd_mm rainfall_annual_cv_pct rainfall_jun_sep_mean_mm rainfall_jun_sep_sd_mm rainfall_jun_sep_cv_pct years"><td><a href="/BN-Website-preview/datasets/rainfall-variability">Rainfall variability by district</a><span class="mono soft dense-code">BN-DATA-CLM-004<a class="dsx-badge" href="/BN-Website-preview/atlas?dataset=rainfall-variability">Atlas</a></span></td><td>Climate</td><td class="num">1971 to 2020</td><td class="num r" data-value="35">35</td><td class="num r" data-value="35">35</td><td class="dsx-src">India Meteorological Department </td><td><a class="dsx-zip" href="/BN-Website-preview/data/rainfall-variability/CLM_rainfall-variability_1971-to-2020_MH_BNY_DIST.zip" download>Zip · 5 KB</a></td></tr><tr data-dsx-row data-theme="Energy" data-search="wind resource at 100 m by district bn-data-clm-005 wind-resource energy energy policy &amp; markets 2008 to 2017 global wind atlas 3 (technical university of denmark, dtu, with the world bank / esmap), mean power density and mean wind speed at 100 m on a 250 m grid; modelled from era5 reanalysis for 2008-2017, downscaled with wrf and wasp. licence cc by 4.0 (see globalwindatlas.info) how much wind energy is available at turbine hub height (100 m) in each district: the long-term mean wind power density and wind speed, and their 90th percentile across the district (wind farms use the windiest spots). computed by bharatnomy from the global wind atlas. clm_wind-resource-100m_2008-to-2017_mh_bny_dist state_ut lgd_state_code district lgd_district_code district_census_code power_density_100m_mean_w_m2 power_density_100m_p90_w_m2 wind_speed_100m_mean_ms wind_speed_100m_p90_ms raster_coverage_pct source_flag"><td><a href="/BN-Website-preview/datasets/wind-resource">Wind resource at 100 m by district</a><span class="mono soft dense-code">BN-DATA-CLM-005<a class="dsx-badge" href="/BN-Website-preview/atlas?dataset=wind-resource">Atlas</a></span></td><td>Energy</td><td class="num">2008 to 2017</td><td class="num r" data-value="35">35</td><td class="num r" data-value="35">35</td><td class="dsx-src">Global Wind Atlas 3 </td><td><a class="dsx-zip" href="/BN-Website-preview/data/wind-resource/CLM_wind-resource-100m_2008-to-2017_MH_BNY_DIST.zip" download>Zip · 5 KB</a></td></tr><tr data-dsx-row data-theme="Environment" data-search="satellite fire detections by district bn-data-env-003 active-fires environment climate adaptation &amp; resilience 2001 to 2025 nasa fire information for resource management system (firms), modis collection 6.1 active fire detections (1 km), india country files one row per district per year: number of vegetation fires detected by nasa's modis satellites (terra and aqua), in total and by season. used as a measure of crop-residue and forest burning. counted by bharatnomy from nasa firms. env_active-fires_2001-to-2025_mh_bny_dist state_ut lgd_state_code district lgd_district_code year fire_detections fire_detections_confidence_30_plus fire_detections_jan_feb fire_detections_mar_may fire_detections_jun_sep fire_detections_oct_dec share_mar_may_pct share_oct_dec_pct rank_in_state_year"><td><a href="/BN-Website-preview/datasets/active-fires">Satellite fire detections by district</a><span class="mono soft dense-code">BN-DATA-ENV-003<a class="dsx-badge" href="/BN-Website-preview/atlas?dataset=active-fires">Atlas</a></span></td><td>Environment</td><td class="num">2001 to 2025</td><td class="num r" data-value="35">35</td><td class="num r" data-value="875">875</td><td class="dsx-src">NASA Fire Information for Resource Management System </td><td><a class="dsx-zip" href="/BN-Website-preview/data/active-fires/ENV_active-fires_2001-to-2025_MH_BNY_DIST.zip" download>Zip · 39 KB</a></td></tr><tr data-dsx-row data-theme="Energy" data-search="power plants with location bn-data-eng-002 power-plants energy energy policy &amp; markets 2021 world resources institute (wri), global power plant database v1.3.0 (released june 2021). licence cc by 4.0. wri compiled it from cea (capacity data year 2019 for 492 plants), wiki-solar, cdm project documents and company sources; the `source` column names each one. every power plant in maharashtra in wri's global power plant database (2021 release), of every fuel: capacity, coordinates, owner and commissioning year as wri published them, plus the district each plant stands in. eng_power-plants_2021_mh_wri_dist state_ut lgd_state_code district lgd_district_code district_census_code plant gppd_idnr capacity_mw latitude longitude primary_fuel other_fuel1 other_fuel2 other_fuel3 commissioning_year owner source url geolocation_source wepp_id year_of_capacity_data generation_data_source district_match source_flag"><td><a href="/BN-Website-preview/datasets/power-plants">Power plants with location</a><span class="mono soft dense-code">BN-DATA-ENG-002<a class="dsx-badge" href="/BN-Website-preview/dashboard?d=power-stations">Dashboard</a><a class="dsx-badge" href="/BN-Website-preview/atlas?dataset=power-plants">Atlas</a></span></td><td>Energy</td><td class="num">2021</td><td class="num r" data-value="29">29</td><td class="num r" data-value="190">190</td><td class="dsx-src">World Resources Institute </td><td><a class="dsx-zip" href="/BN-Website-preview/data/power-plants/ENG_power-plants_2021_MH_WRI_DIST.zip" download>Zip · 23 KB</a></td></tr><tr data-dsx-row data-theme="Energy" data-search="solar resource by district bn-data-eng-003 solar-resource energy energy policy &amp; markets 1999 to 2018 global solar atlas 2.0 (solargis, for the world bank / esmap), india country gis data, long-term averages of daily totals (`india_gisdata_ltay_avgdailytotals_globalsolaratlas-v2_geotiff`). irradiation and pv output cover 1999-2018, air temperature 1994-2018. cc by 4.0 how much sunlight reaches the ground and how much electricity a solar panel would produce in every district: long-term averages of daily irradiation (global, direct, diffuse, at optimum tilt), potential pv output per kw of panels, the best panel tilt, and air temperature. computed by bharatnomy from the global solar atlas. eng_solar-resource_1999-to-2018_mh_bny_dist state_ut lgd_state_code district lgd_district_code district_census_code ghi_kwh_m2_day dni_kwh_m2_day dif_kwh_m2_day gti_kwh_m2_day pvout_kwh_kwp_day optimum_tilt_deg air_temperature_c raster_coverage_pct"><td><a href="/BN-Website-preview/datasets/solar-resource">Solar resource by district</a><span class="mono soft dense-code">BN-DATA-ENG-003<a class="dsx-badge" href="/BN-Website-preview/dashboard?d=solar">Dashboard</a></span></td><td>Energy</td><td class="num">1999 to 2018</td><td class="num r" data-value="35">35</td><td class="num r" data-value="35">35</td><td class="dsx-src">Global Solar Atlas 2</td><td><a class="dsx-zip" href="/BN-Website-preview/data/solar-resource/ENG_solar-resource_1999-to-2018_MH_BNY_DIST.zip" download>Zip · 6 KB</a></td></tr><tr data-dsx-row data-theme="Water &amp; sanitation" data-search="odf plus villages by district bn-data-wat-001 odf-plus-villages water &amp; sanitation climate adaptation &amp; resilience 2022 to 2026 department of drinking water and sanitation, ministry of jal shakti: swachh bharat mission (grameen) dashboard how many villages in each district the swachh bharat mission (grameen) counts as odf plus, split into its three grades, on two dates: 1 april 2022 and 24 november 2026. odf plus means a village that stays open-defecation free and also manages its solid and liquid waste. the three grades are **aspiring** (odf sustained plus solid *or* liquid waste management), **rising** (both solid and liquid waste management) and **model** (both, plus visual cleanliness and iec). wat_odf-plus-villages_2022-to-2026_mh_mojs_dist state_ut lgd_state_code district lgd_district_code sbm_district_code date total_villages odf_plus_villages odf_plus_aspiring_villages odf_plus_rising_villages odf_plus_model_villages odf_plus_villages_pct odf_plus_model_villages_pct"><td><a href="/BN-Website-preview/datasets/odf-plus-villages">ODF Plus villages by district</a><span class="mono soft dense-code">BN-DATA-WAT-001<a class="dsx-badge" href="/BN-Website-preview/atlas?dataset=odf-plus-villages">Atlas</a></span></td><td>Water &amp; sanitation</td><td class="num">2022 to 2026</td><td class="num r" data-value="34">34</td><td class="num r" data-value="68">68</td><td class="dsx-src">Department of Drinking Water and Sanitation</td><td><a class="dsx-zip" href="/BN-Website-preview/data/odf-plus-villages/WAT_odf-plus-villages_2022-to-2026_MH_MOJS_DIST.zip" download>Zip · 7 KB</a></td></tr><tr data-dsx-row data-theme="Water &amp; sanitation" data-search="rural tap water connections by district bn-data-wat-002 rural-tap-water water &amp; sanitation climate adaptation &amp; resilience 2026-10 department of drinking water &amp; sanitation, ministry of jal shakti, jal jeevan mission imis number of rural households and how many have a functional household tap connection under the jal jeevan mission (jjm), for every district, as shown on the jjm dashboard on 28 oct 2026. wat_tap-water-connections-rural_2026-10_mh_mojs_dist state_ut lgd_state_code district lgd_district_code date jjm_district_code total_households households_with_tap households_with_tap_pct households_with_tap_on_2019_08_15 households_without_tap"><td><a href="/BN-Website-preview/datasets/rural-tap-water">Rural tap water connections by district</a><span class="mono soft dense-code">BN-DATA-WAT-002<a class="dsx-badge" href="/BN-Website-preview/atlas?dataset=rural-tap-water">Atlas</a></span></td><td>Water &amp; sanitation</td><td class="num">2026-10</td><td class="num r" data-value="34">34</td><td class="num r" data-value="34">34</td><td class="dsx-src">Department of Drinking Water &amp; Sanitation</td><td><a class="dsx-zip" href="/BN-Website-preview/data/rural-tap-water/WAT_tap-water-connections-rural_2026-10_MH_MOJS_DIST.zip" download>Zip · 5 KB</a></td></tr><tr data-dsx-row data-theme="Energy" data-search="household lighting and cooking fuel by district bn-data-eng-004 household-energy energy energy policy &amp; markets 2011 office of the registrar general &amp; census commissioner, india (orgi), census of india 2011, houselisting and housing census, table hh-14 &quot;percentage of households to total households by amenities and assets&quot; (one file per district, `hlpca-27<district code>-2011_h14_census.xlsx`) how households in every maharashtra district lit their homes (electricity, kerosene, solar) and what they cooked with (lpg, firewood, crop residue, dung cakes, kerosene) in census 2011, with all 135 housing and amenity indicators of table hh-14, for all, rural and urban households. hou_household-amenities-hh14_2011_mh_orgi_dist state_ut lgd_state_code district lgd_district_code district_census_code district_census_name residence house_condition_total_total_pct house_condition_total_good_pct house_condition_total_livable_pct house_condition_total_dilapidated_pct house_condition_residence_total_pct house_condition_residence_good_pct house_condition_residence_livable_pct house_condition_residence_dilapidated_pct house_condition_residence_cum_other_use_total_pct house_condition_residence_cum_other_use_good_pct house_condition_residence_cum_other_use_livable_pct house_condition_residence_cum_other_use_dilapidated_pct roof_grass_thatch_bamboo_wood_mud_etc_pct roof_plastic_polythene_pct roof_hand_made_tiles_pct roof_machine_made_tiles_pct roof_burnt_brick_pct roof_stone_slate_pct roof_g_i_metal_asbestos_sheets_pct roof_concrete_pct roof_any_other_material_pct wall_grass_thatch_bamboo_etc_pct wall_plastic_polythene_pct wall_mud_unburnt_brick_pct wall_wood_pct wall_stone_not_packed_with_mortar_pct wall_stone_packed_with_mortar_pct wall_g_i_metal_asbestos_sheets_pct wall_burnt_brick_pct wall_concrete_pct wall_any_other_material_pct floor_mud_pct floor_wood_bamboo_pct floor_burnt_brick_pct floor_stone_pct floor_cement_pct floor_mosaic_floor_tiles_pct floor_any_other_material_pct dwelling_rooms_no_exclusive_room_pct dwelling_rooms_one_room_pct dwelling_rooms_two_rooms_pct dwelling_rooms_three_rooms_pct dwelling_rooms_four_rooms_pct dwelling_rooms_five_rooms_pct dwelling_rooms_six_rooms_and_above_pct household_size_1_pct household_size_2_pct household_size_3_pct household_size_4_pct household_size_5_pct household_size_6_to_8_pct household_size_9_plus_pct ownership_owned_pct ownership_rented_pct ownership_any_others_pct married_couples_none_pct married_couples_1_pct married_couples_2_pct married_couples_3_pct married_couples_4_pct married_couples_5_plus_pct drinking_water_source_tapwater_from_treated_source_pct drinking_water_source_tapwater_from_un_treated_source_pct drinking_water_source_covered_well_pct drinking_water_source_un_covered_well_pct drinking_water_source_handpump_pct drinking_water_source_tubewell_borehole_pct drinking_water_source_spring_pct drinking_water_source_river_canal_pct drinking_water_source_tank_pond_lake_pct drinking_water_source_other_sources_pct drinking_water_location_within_premises_pct drinking_water_location_near_premises_pct drinking_water_location_away_pct lighting_electricity_pct lighting_kerosene_pct lighting_solar_energy_pct lighting_other_oil_pct lighting_any_other_pct lighting_no_lighting_pct latrine_within_premises_total_pct latrine_flush_piped_sewer_pct latrine_flush_septic_tank_pct latrine_flush_other_system_pct latrine_pit_with_slab_pct latrine_pit_without_slab_pct latrine_night_soil_open_drain_pct latrine_service_removed_by_human_pct latrine_service_serviced_by_animal_pct latrine_none_within_premises_total_pct latrine_none_public_latrine_pct latrine_none_open_pct bathing_within_premises_bathroom_pct bathing_within_premises_enclosure_without_roof_pct bathing_none_within_premises_pct waste_water_closed_drainage_pct waste_water_open_drainage_pct waste_water_no_drainage_pct cooking_fuel_fire_wood_pct cooking_fuel_crop_residue_pct cooking_fuel_cowdung_cake_pct cooking_fuel_coal_lignite_charcoal_pct cooking_fuel_kerosene_pct cooking_fuel_lpg_png_pct cooking_fuel_electricity_pct cooking_fuel_biogas_pct cooking_fuel_any_other_pct cooking_fuel_no_cooking_pct kitchen_total_pct kitchen_cooking_inside_total_pct kitchen_cooking_inside_has_kitchen_pct kitchen_cooking_inside_no_kitchen_pct kitchen_cooking_outside_total_pct kitchen_cooking_outside_has_kitchen_pct kitchen_cooking_outside_no_kitchen_pct kitchen_no_cooking_pct banking_services_availed_pct assets_radio_transistor_pct assets_television_pct assets_computer_with_internet_pct assets_computer_without_internet_pct assets_phone_landline_only_pct assets_phone_mobile_only_pct assets_phone_both_pct assets_bicycle_pct assets_scooter_motorcycle_moped_pct assets_car_jeep_van_pct assets_tv_computer_phone_and_scooter_or_car_pct assets_none_of_listed_pct house_structure_permanent_pct house_structure_semi_permanent_pct house_structure_total_temporary_pct house_structure_serviceable_pct house_structure_non_serviceable_pct house_structure_unclassifiable_pct"><td><a href="/BN-Website-preview/datasets/household-energy">Household lighting and cooking fuel by district</a><span class="mono soft dense-code">BN-DATA-ENG-004<a class="dsx-badge" href="/BN-Website-preview/dashboard?d=energy-access">Dashboard</a><a class="dsx-badge" href="/BN-Website-preview/atlas?dataset=household-energy">Atlas</a></span></td><td>Energy</td><td class="num">2011</td><td class="num r" data-value="35">35</td><td class="num r" data-value="103">103</td><td class="dsx-src">Office of the Registrar General &amp; Census Commissioner</td><td><a class="dsx-zip" href="/BN-Website-preview/data/household-energy/HOU_household-amenities-hh14_2011_MH_ORGI_DIST.zip" download>Zip · 83 KB</a></td></tr><tr data-dsx-row data-theme="Energy" data-search="solar pv output by month and district bn-data-eng-005 solar-pv-monthly energy energy policy &amp; markets 1999 to 2018 global solar atlas 2.0 (solargis, for the world bank / esmap), india country gis data, long-term averages of daily totals (`india_gisdata_ltay_avgdailytotals_globalsolaratlas-v2_geotiff`). irradiation and pv output cover 1999-2018, air temperature 1994-2018. cc by 4.0 average daily output of a standard solar pv system in every maharashtra district for each calendar month, from the global solar atlas (1999 to 2018 climate). shows how much the monsoon cuts solar output, and where. eng_solar-pv-output-monthly_1999-to-2018_mh_bny_dist state_ut lgd_state_code district lgd_district_code district_census_code month_of_year pvout_kwh_kwp_day"><td><a href="/BN-Website-preview/datasets/solar-pv-monthly">Solar PV output by month and district</a><span class="mono soft dense-code">BN-DATA-ENG-005<a class="dsx-badge" href="/BN-Website-preview/dashboard?d=solar">Dashboard</a><a class="dsx-badge" href="/BN-Website-preview/atlas?dataset=solar-pv-monthly">Atlas</a></span></td><td>Energy</td><td class="num">1999 to 2018</td><td class="num r" data-value="35">35</td><td class="num r" data-value="420">420</td><td class="dsx-src">Global Solar Atlas 2</td><td><a class="dsx-zip" href="/BN-Website-preview/data/solar-pv-monthly/ENG_solar-pv-output-monthly_1999-to-2018_MH_BNY_DIST.zip" download>Zip · 9 KB</a></td></tr><tr data-dsx-row data-theme="Energy" data-search="electricity demand and supply, maharashtra bn-data-eng-006 electricity-supply energy energy policy &amp; markets 2013-01 to 2026-08 central electricity authority (cea), ministry of power, peak power supply position report (revised), monthly; central electricity authority (cea), ministry of power, energy power supply position report (revised), monthly maharashtra's electricity system every month: the highest demand of the month (peak, mw) and how much of it was met, and the total energy needed over the month (million units, mu) and how much was supplied. joined by bharatnomy from two central electricity authority (cea) power supply position reports; values are as cea printed them. eng_electricity-demand-supply_2013-01-to-2026-08_mh_cea state_ut lgd_state_code year month financial_year peak_demand_mw peak_met_mw peak_shortage_mw energy_requirement_mu energy_supplied_mu energy_shortage_mu energy_shortage_pct"><td><a href="/BN-Website-preview/datasets/electricity-supply">Electricity demand and supply, Maharashtra</a><span class="mono soft dense-code">BN-DATA-ENG-006<a class="dsx-badge" href="/BN-Website-preview/dashboard?d=electricity-supply">Dashboard</a></span></td><td>Energy</td><td class="num">2013-01 to 2026-08</td><td class="num r" data-value="0">State</td><td class="num r" data-value="163">163</td><td class="dsx-src">Central Electricity Authority </td><td><a class="dsx-zip" href="/BN-Website-preview/data/electricity-supply/ENG_electricity-demand-supply_2013-01-to-2026-08_MH_CEA.zip" download>Zip · 9 KB</a></td></tr><tr class="dsx-empty" data-dsx-empty hidden><td colspan="7">No dataset matches that search. Try a broader word, or <a href="mailto:namaste@bharatnomy.com?subject=Dataset%20request">tell us what you need</a>.</td></tr></tbody></table></div><p class="dsx-more"><button type="button" class="btn" data-dsx-all><span data-dsx-all-label>Show all 16 datasets</span><span class="btn-arrow" aria-hidden="true">↓</span></button></p></section><section class="sheet dsx-graph-sec" aria-labelledby="dsx-graph-h"><div class="dsx-graph-head"><h2 id="dsx-graph-h" class="display t-m">How the datasets connect</h2><p class="soft">Each large dot is a dataset; small dots are the themes and agencies they come from. Blue lines join datasets worth reading together. Every one of them also shares the LGD district code, so any two can be joined row for row. Hover to trace a dataset's links, drag to rearrange, click to open it.</p></div><div class="dsx-graph" data-dsx-graph><fieldset class="dsx-graph-keys label"><legend class="visually-hidden">Show links</legend><label><input type="checkbox" data-gk="topic" checked> <span class="gk gk--topic"></span>Topic links</label><label><input type="checkbox" data-gk="theme" checked> <span class="gk gk--theme"></span>Themes</label><label><input type="checkbox" data-gk="src" checked> <span class="gk gk--src"></span>Sources</label><button type="button" class="dsx-graph-reset" data-graph-reset>Re-settle</button></fieldset><svg class="dsx-graph-svg" viewBox="0 0 1200 620" role="img" aria-label="Network of 16 datasets linked by theme, source agency and topic" data-graph-svg><g data-graph-links></g><g data-graph-nodes></g></svg><p class="dsx-graph-tip label" data-graph-tip hidden></p><script type="application/json" data-graph-data>{"nodes":[{"id":"temperature","kind":"ds","label":"Temperature and heat","code":"BN-DATA-CLM-001","theme":"Climate","tone":"clm","period":"1951 to 2024","href":"/BN-Website-preview/datasets/temperature"},{"id":"theme:Climate","label":"Climate","kind":"theme","tone":"clm"},{"id":"src:IMD","label":"IMD","kind":"src"},{"id":"rainfall","kind":"ds","label":"Rainfall and monsoon","code":"BN-DATA-CLM-002","theme":"Climate","tone":"clm","period":"1951 to 2025","href":"/BN-Website-preview/datasets/rainfall"},{"id":"air-quality","kind":"ds","label":"Air quality days","code":"BN-DATA-ENV-001","theme":"Environment","tone":"mac","period":"2015 to 2026","href":"/BN-Website-preview/datasets/air-quality"},{"id":"theme:Environment","label":"Environment","kind":"theme","tone":"mac"},{"id":"src:CPCB","label":"CPCB","kind":"src"},{"id":"power-stations","kind":"ds","label":"Power station generation and CO2","code":"BN-DATA-ENG-001","theme":"Energy","tone":"eng","period":"2017-18 to 2025-26","href":"/BN-Website-preview/datasets/power-stations"},{"id":"theme:Energy","label":"Energy","kind":"theme","tone":"eng"},{"id":"src:CEA","label":"CEA","kind":"src"},{"id":"forest-cover","kind":"ds","label":"Forest cover","code":"BN-DATA-ENV-002","theme":"Environment","tone":"mac","period":"2023","href":"/BN-Website-preview/datasets/forest-cover"},{"id":"src:FSI","label":"FSI","kind":"src"},{"id":"cyclones","kind":"ds","label":"Cyclones crossing each district","code":"BN-DATA-CLM-003","theme":"Climate","tone":"clm","period":"1982 to 2025","href":"/BN-Website-preview/datasets/cyclones"},{"id":"rainfall-variability","kind":"ds","label":"Rainfall variability","code":"BN-DATA-CLM-004","theme":"Climate","tone":"clm","period":"1971 to 2020","href":"/BN-Website-preview/datasets/rainfall-variability"},{"id":"wind-resource","kind":"ds","label":"Wind resource at 100 m","code":"BN-DATA-CLM-005","theme":"Energy","tone":"eng","period":"2008 to 2017","href":"/BN-Website-preview/datasets/wind-resource"},{"id":"src:World Bank · ESMAP","label":"World Bank · ESMAP","kind":"src"},{"id":"active-fires","kind":"ds","label":"Satellite fire detections","code":"BN-DATA-ENV-003","theme":"Environment","tone":"mac","period":"2001 to 2025","href":"/BN-Website-preview/datasets/active-fires"},{"id":"src:NASA FIRMS","label":"NASA FIRMS","kind":"src"},{"id":"power-plants","kind":"ds","label":"Power plants with location","code":"BN-DATA-ENG-002","theme":"Energy","tone":"eng","period":"2021","href":"/BN-Website-preview/datasets/power-plants"},{"id":"src:WRI","label":"WRI","kind":"src"},{"id":"solar-resource","kind":"ds","label":"Solar resource","code":"BN-DATA-ENG-003","theme":"Energy","tone":"eng","period":"1999 to 2018","href":"/BN-Website-preview/datasets/solar-resource"},{"id":"odf-plus-villages","kind":"ds","label":"ODF Plus villages","code":"BN-DATA-WAT-001","theme":"Water & sanitation","tone":"eqt","period":"2022 to 2026","href":"/BN-Website-preview/datasets/odf-plus-villages"},{"id":"theme:Water & sanitation","label":"Water & sanitation","kind":"theme","tone":"eqt"},{"id":"src:Jal Shakti","label":"Jal Shakti","kind":"src"},{"id":"rural-tap-water","kind":"ds","label":"Rural tap water connections","code":"BN-DATA-WAT-002","theme":"Water & sanitation","tone":"eqt","period":"2026-10","href":"/BN-Website-preview/datasets/rural-tap-water"},{"id":"household-energy","kind":"ds","label":"Household lighting and cooking fuel","code":"BN-DATA-ENG-004","theme":"Energy","tone":"eng","period":"2011","href":"/BN-Website-preview/datasets/household-energy"},{"id":"src:Office of the Registrar General & Census Commissioner","label":"Office of the Registrar General & Census Commissioner","kind":"src"},{"id":"solar-pv-monthly","kind":"ds","label":"Solar PV output by month and district","code":"BN-DATA-ENG-005","theme":"Energy","tone":"eng","period":"1999 to 2018","href":"/BN-Website-preview/datasets/solar-pv-monthly"},{"id":"electricity-supply","kind":"ds","label":"Electricity demand and supply, Maharashtra","code":"BN-DATA-ENG-006","theme":"Energy","tone":"eng","period":"2013-01 to 2026-08","href":"/BN-Website-preview/datasets/electricity-supply"}],"links":[{"s":"temperature","t":"theme:Climate","kind":"theme"},{"s":"temperature","t":"src:IMD","kind":"src"},{"s":"rainfall","t":"theme:Climate","kind":"theme"},{"s":"rainfall","t":"src:IMD","kind":"src"},{"s":"air-quality","t":"theme:Environment","kind":"theme"},{"s":"air-quality","t":"src:CPCB","kind":"src"},{"s":"power-stations","t":"theme:Energy","kind":"theme"},{"s":"power-stations","t":"src:CEA","kind":"src"},{"s":"forest-cover","t":"theme:Environment","kind":"theme"},{"s":"forest-cover","t":"src:FSI","kind":"src"},{"s":"cyclones","t":"theme:Climate","kind":"theme"},{"s":"cyclones","t":"src:IMD","kind":"src"},{"s":"rainfall-variability","t":"theme:Climate","kind":"theme"},{"s":"rainfall-variability","t":"src:IMD","kind":"src"},{"s":"wind-resource","t":"theme:Energy","kind":"theme"},{"s":"wind-resource","t":"src:World Bank · ESMAP","kind":"src"},{"s":"active-fires","t":"theme:Environment","kind":"theme"},{"s":"active-fires","t":"src:NASA FIRMS","kind":"src"},{"s":"power-plants","t":"theme:Energy","kind":"theme"},{"s":"power-plants","t":"src:WRI","kind":"src"},{"s":"solar-resource","t":"theme:Energy","kind":"theme"},{"s":"solar-resource","t":"src:World Bank · ESMAP","kind":"src"},{"s":"odf-plus-villages","t":"theme:Water & sanitation","kind":"theme"},{"s":"odf-plus-villages","t":"src:Jal Shakti","kind":"src"},{"s":"rural-tap-water","t":"theme:Water & sanitation","kind":"theme"},{"s":"rural-tap-water","t":"src:Jal Shakti","kind":"src"},{"s":"household-energy","t":"theme:Energy","kind":"theme"},{"s":"household-energy","t":"src:Office of the Registrar General & Census Commissioner","kind":"src"},{"s":"solar-pv-monthly","t":"theme:Energy","kind":"theme"},{"s":"solar-pv-monthly","t":"src:World Bank · ESMAP","kind":"src"},{"s":"electricity-supply","t":"theme:Energy","kind":"theme"},{"s":"electricity-supply","t":"src:CEA","kind":"src"},{"s":"power-stations","t":"power-plants","kind":"topic","why":"Same plants, owner column in both"},{"s":"active-fires","t":"forest-cover","kind":"topic","why":"Fires against the forest they burn"},{"s":"wind-resource","t":"power-plants","kind":"topic","why":"Wind potential against built capacity"},{"s":"solar-resource","t":"power-plants","kind":"topic","why":"Solar potential against built capacity"},{"s":"cyclones","t":"rainfall","kind":"topic","why":"Storms and the rain they bring"},{"s":"rainfall","t":"rainfall-variability","kind":"topic","why":"Monsoon totals and their spread"},{"s":"temperature","t":"air-quality","kind":"topic","why":"Hot, still days and bad air"},{"s":"odf-plus-villages","t":"rural-tap-water","kind":"topic","why":"Sanitation and water, village by village"}]}</script><ul class="visually-hidden"><li>Power station generation and CO2 and Power plants with location: Same plants, owner column in both</li><li>Satellite fire detections and Forest cover: Fires against the forest they burn</li><li>Wind resource at 100 m and Power plants with location: Wind potential against built capacity</li><li>Solar resource and Power plants with location: Solar potential against built capacity</li><li>Cyclones crossing each district and Rainfall and monsoon: Storms and the rain they bring</li><li>Rainfall and monsoon and Rainfall variability: Monsoon totals and their spread</li><li>Temperature and heat and Air quality days: Hot, still days and bad air</li><li>ODF Plus villages and Rural tap water connections: Sanitation and water, village by village</li></ul></div></section><section class="sheet dsx-cite-sec" id="how-to-cite" aria-labelledby="dsx-cite-h"><div class="dsx-cite-head"><h2 id="dsx-cite-h" class="display t-m">How to cite</h2><p class="soft">We follow the Chicago Manual of Style. Give the dataset's title in italics, its code, and the version (the data commit) you downloaded, so a reader can find the exact same numbers. Every dataset page has its citation ready to copy; here is the pattern, using temperature and heat by district as the example.</p></div><div class="cite" id="cite-example">
+    <p class="label cite-style">Chicago style · notes and bibliography</p>
+    <div class="cite-row"><p class="label soft">Bibliography</p><p class="cite-text" data-cite>Bharatnomy. <cite>Temperature and Heat by District, Maharashtra</cite>. Dataset BN-DATA-CLM-001, version fe73149. Bharatnomy, December 1, 2026. https://sarveshkant2003-afk.github.io/BN-Website-preview/datasets/temperature/.</p><button type="button" class="cite-copy label" data-cite-copy>Copy</button></div>
+    <div class="cite-row"><p class="label soft">First note</p><p class="cite-text" data-cite>1. Bharatnomy, <cite>Temperature and Heat by District, Maharashtra</cite>, dataset BN-DATA-CLM-001, version fe73149 (Bharatnomy, December 1, 2026), https://sarveshkant2003-afk.github.io/BN-Website-preview/datasets/temperature/.</p><button type="button" class="cite-copy label" data-cite-copy>Copy</button></div>
+    <div class="cite-row"><p class="label soft">Later notes</p><p class="cite-text" data-cite>2. Bharatnomy, <cite>Temperature and Heat by District</cite>.</p><button type="button" class="cite-copy label" data-cite-copy>Copy</button></div>
+    <p class="label cite-style">Chicago style · author-date</p>
+    <div class="cite-row"><p class="label soft">Reference list</p><p class="cite-text" data-cite>Bharatnomy. 2026. <cite>Temperature and Heat by District, Maharashtra</cite>. Dataset BN-DATA-CLM-001, version fe73149. Bharatnomy. https://sarveshkant2003-afk.github.io/BN-Website-preview/datasets/temperature/.</p><button type="button" class="cite-copy label" data-cite-copy>Copy</button></div>
+    <div class="cite-row"><p class="label soft">In the text</p><p class="cite-text" data-cite>(Bharatnomy 2026)</p><button type="button" class="cite-copy label" data-cite-copy>Copy</button></div>
+    <p class="soft cite-foot">The figures come from India Meteorological Department; when your argument rests on them, cite that source too. Licence: CC BY 4.0.</p>
+  </div></section></div></main><footer class="back"><div class="back-inner"><div class="back-brand"><svg class="back-logo" viewBox="0 0 720 720" width="40" height="40" aria-hidden="true" focusable="false"><circle cx="360" cy="360" r="360" fill="#426BD0"></circle><path fill="#fff" d="M259.5 207 346.5 207 390 282.3 346.5 357.7 303 282.3 216 433 172.5 508.4 129 433ZM216 433 303 433 346.5 357.7 390 433 346.5 508.4 259.5 508.4ZM433.5 207 520.5 207 564 282.3 520.5 357.7 477 282.3 390 433 346.5 357.7ZM390 433 477 433 520.5 357.7 564 433 520.5 508.4 433.5 508.4Z"></path></svg><p class="back-about">Independent, evidence-based research on India's economy, for citizens and market actors.</p><p class="back-mail"><a href="mailto:namaste@bharatnomy.com">namaste@bharatnomy.com</a><br><span class="soft">We only write when there is something real to share.</span></p></div><nav class="back-nav" aria-label="Footer"><div class="back-group"><p class="label soft">Explore</p><ul class="mono"><li><a href="/BN-Website-preview/research">Research</a></li><li><a href="/BN-Website-preview/datasets">Datasets</a></li><li><a href="/BN-Website-preview/dashboard">Dashboards</a></li><li><a href="/BN-Website-preview/atlas">Atlas</a></li></ul></div><div class="back-group"><p class="label soft">Company</p><ul class="mono"><li><a href="/BN-Website-preview/about">About</a></li><li><a href="/BN-Website-preview/careers">Careers</a></li></ul></div><div class="back-group"><p class="label soft">Data</p><ul class="mono"><li><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></li><li><a href="/BN-Website-preview/datasets#how-to-cite">How to cite</a></li><li><a href="https://github.com/Bharatnomy-in/BN-FRONT">Source repository</a></li></ul></div></nav><div class="back-base"><p class="mono soft">© 2026 Bharatnomy. We maintain no partisan political affiliation.</p><p class="stamp label"><a href="https://github.com/Bharatnomy-in/BN-FRONT/tree/fe73149161e1e78da818c30b23e78b63491b3fd8" class="stamp-link">DATA @ fe73149</a> · BUILT 01 DEC 2026</p></div><!-- the wordmark, fitted to the content width and standing on the bottom edge
+         (viewBox = the letters' own ink box at 100px: 4..487 wide, 81 tall) --><svg class="back-mark" viewBox="4 0 483 81" preserveAspectRatio="xMinYMax meet" aria-hidden="true" focusable="false"><text x="0" y="81" letter-spacing="-1.5">BHARATNOMY</text></svg></div></footer><script>
+// Dataset graph: a small force layout (repulsion, springs, a pull to the centre),
+// drawn in SVG. Hover or focus a node to light up its neighbours; drag to move.
+(() => {
+  const root = document.querySelector('[data-dsx-graph]');
+  if (!root) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const data = JSON.parse(root.querySelector('[data-graph-data]').textContent);
+  const svg = root.querySelector('[data-graph-svg]'), gL = svg.querySelector('[data-graph-links]'), gN = svg.querySelector('[data-graph-nodes]');
+  const tip = root.querySelector('[data-graph-tip]');
+  const W = 1200, H = 620, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const byId = new Map();
+  const R = { ds: 13, theme: 8, src: 5 };
+  data.nodes.forEach((n, i) => {
+    const a = i * 2.39996, r = 40 + 9 * i; // golden-angle spiral start, so every load settles the same way
+    Object.assign(n, { x: W / 2 + r * Math.cos(a), y: H / 2 + r * Math.sin(a) * 0.7, vx: 0, vy: 0, r: R[n.kind], nb: new Set([n.id]) });
+    byId.set(n.id, n);
+  });
+  const links = data.links.map((l) => ({ ...l, a: byId.get(l.s), b: byId.get(l.t) }));
+  links.forEach((l) => { l.a.nb.add(l.b.id); l.b.nb.add(l.a.id); });
+  const on = { topic: true, theme: true, src: true };
+  const REST = { topic: 240, theme: 180, src: 110 }, K = { topic: 0.04, theme: 0.025, src: 0.05 };
+
+  for (const l of links) {
+    l.el = document.createElementNS(NS, 'line');
+    l.el.setAttribute('class', `g-link g-link--${l.kind}`);
+    gL.appendChild(l.el);
+  }
+  for (const n of data.nodes) {
+    const g = document.createElementNS(NS, n.kind === 'ds' ? 'a' : 'g');
+    g.setAttribute('class', `g-node g-node--${n.kind === 'ds' ? 'ds' : 'hub g-node--' + n.kind}${n.tone ? ' g-tone-' + n.tone : ''}`);
+    if (n.kind === 'ds') { g.setAttribute('href', n.href); g.setAttribute('aria-label', `${n.label}, ${n.theme}, ${n.period}`); }
+    const big = n.kind === 'ds' ? `<circle class="g-halo" r="${n.r + 12}"/>` : '';
+    g.innerHTML = `${big}<circle r="${n.r}"/><text x="0" y="${n.r + 15}" text-anchor="middle"></text>`;
+    g.querySelector('text').textContent = n.label;
+    n.el = g; gN.appendChild(g);
+  }
+
+  let alpha = 1;
+  const tick = () => {
+    const ns = data.nodes;
+    for (let i = 0; i < ns.length; i++) for (let j = i + 1; j < ns.length; j++) {
+      const p = ns[i], q = ns[j]; let dx = q.x - p.x, dy = q.y - p.y, d2 = Math.max(dx * dx + dy * dy, 400);
+      const f = (p.kind === 'ds' && q.kind === 'ds' ? 40000 : 14000) / d2 * alpha, d = Math.sqrt(d2);
+      dx /= d; dy /= d; p.vx -= dx * f; p.vy -= dy * f; q.vx += dx * f; q.vy += dy * f;
+    }
+    for (const l of links) {
+      if (!on[l.kind]) continue;
+      const dx = l.b.x - l.a.x, dy = l.b.y - l.a.y, d = Math.hypot(dx, dy) || 1, f = (d - REST[l.kind]) * K[l.kind] * alpha;
+      l.a.vx += dx / d * f; l.a.vy += dy / d * f; l.b.vx -= dx / d * f; l.b.vy -= dy / d * f;
+    }
+    for (const n of ns) {
+      n.vx += (W / 2 - n.x) * 0.0008 * alpha; n.vy += (H / 2 - n.y) * 0.005 * alpha;
+      if (n.fixed) { n.vx = n.vy = 0; continue; }
+      n.vx *= 0.82; n.vy *= 0.82;
+      const sp = Math.hypot(n.vx, n.vy); if (sp > 30) { n.vx *= 30 / sp; n.vy *= 30 / sp; }
+      n.x += n.vx; n.y += n.vy;
+      n.x = Math.max(90, Math.min(W - 90, n.x)); n.y = Math.max(40, Math.min(H - 40, n.y));
+    }
+    alpha = Math.max(alpha * 0.985, 0.002);
+  };
+  const draw = () => {
+    for (const l of links) { l.el.setAttribute('x1', l.a.x.toFixed(1)); l.el.setAttribute('y1', l.a.y.toFixed(1)); l.el.setAttribute('x2', l.b.x.toFixed(1)); l.el.setAttribute('y2', l.b.y.toFixed(1)); l.el.style.display = on[l.kind] ? '' : 'none'; }
+    for (const n of data.nodes) n.el.setAttribute('transform', `translate(${n.x.toFixed(1)},${n.y.toFixed(1)})`);
+  };
+  let raf = 0;
+  const run = () => { tick(); draw(); raf = alpha > 0.01 || drag ? requestAnimationFrame(run) : 0; };
+  const heat = (a) => { alpha = Math.max(alpha, a); if (reduce) { for (let i = 0; i < 400; i++) tick(); draw(); } else if (!raf) raf = requestAnimationFrame(run); };
+
+  // Hover / focus: light up a node and its neighbours.
+  const lit = (n) => {
+    root.classList.toggle('is-focus', !!n);
+    for (const m of data.nodes) m.el.classList.toggle('is-lit', !!n && n.nb.has(m.id));
+    for (const l of links) l.el.classList.toggle('is-lit', !!n && (l.a === n || l.b === n));
+    if (!n || n.kind !== 'ds') { tip.hidden = true; return; }
+    const why = links.filter((l) => l.kind === 'topic' && (l.a === n || l.b === n)).map((l) => `↔ ${(l.a === n ? l.b : l.a).label}: ${l.why}`);
+    tip.innerHTML = '';
+    const b = document.createElement('b'); b.textContent = `${n.code} · ${n.period}`; tip.appendChild(b);
+    for (const w of why) { const s = document.createElement('span'); s.textContent = w; s.style.display = 'block'; tip.appendChild(s); }
+    const box = svg.getBoundingClientRect(), rb = root.getBoundingClientRect();
+    tip.style.left = `${box.left - rb.left + n.x / W * box.width}px`;
+    tip.style.top = `${box.top - rb.top + (n.y - n.r) / H * box.height}px`;
+    tip.hidden = false;
+  };
+  data.nodes.forEach((n) => {
+    n.el.addEventListener('pointerenter', () => { if (!drag) lit(n); });
+    n.el.addEventListener('pointerleave', () => { if (!drag) lit(null); });
+    n.el.addEventListener('focus', () => lit(n));
+    n.el.addEventListener('blur', () => lit(null));
+  });
+
+  // Drag: pointer to viewBox coordinates.
+  let drag = null, moved = false;
+  const pt = (e) => { const m = svg.getScreenCTM().inverse(); return { x: (e.clientX * m.a + e.clientY * m.c + m.e), y: (e.clientX * m.b + e.clientY * m.d + m.f) }; };
+  svg.addEventListener('pointerdown', (e) => {
+    const g = e.target.closest('.g-node'); if (!g) return;
+    drag = data.nodes.find((n) => n.el === g); moved = false;
+    drag.fixed = true; svg.setPointerCapture(e.pointerId); svg.classList.add('is-dragging');
+    heat(0.3);
+  });
+  svg.addEventListener('pointermove', (e) => {
+    if (!drag) return; const p = pt(e);
+    if (Math.hypot(p.x - drag.x, p.y - drag.y) > 3) moved = true;
+    drag.x = p.x; drag.y = p.y; lit(drag); heat(0.3);
+  });
+  const end = () => { if (!drag) return; drag.fixed = false; drag = null; svg.classList.remove('is-dragging'); lit(null); heat(0.1); };
+  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+  svg.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+
+  root.querySelectorAll('[data-gk]').forEach((cb) => cb.addEventListener('change', () => { on[cb.dataset.gk] = cb.checked; heat(0.6); draw(); }));
+  root.querySelector('[data-graph-reset]').addEventListener('click', () => {
+    data.nodes.forEach((n, i) => { const a = i * 2.39996, r = 40 + 9 * i; n.x = W / 2 + r * Math.cos(a); n.y = H / 2 + r * Math.sin(a) * 0.7; n.vx = n.vy = 0; });
+    heat(1);
+  });
+
+  // Settle off-screen first, then animate in when the graph scrolls into view.
+  for (let i = 0; i < (reduce ? 400 : 60); i++) tick();
+  draw();
+  if (!reduce) new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { heat(0.5); io.disconnect(); } }, { threshold: 0.2 }).observe(root);
+})();
+</script><script>
+// LeaderLine: dashed 1px ink line with an open-circle end, from a MarginNote to
+// the element it annotates. Positioned from geometry, recalculated on resize.
+// Hidden below 900px (CSS), where notes sit inline instead.
+const NS = 'http://www.w3.org/2000/svg';
+function anchor(r, side, sx, sy) {
+    switch (side) {
+        case 'left': return [r.left + sx, r.top + r.height / 2 + sy];
+        case 'right': return [r.right + sx, r.top + r.height / 2 + sy];
+        case 'top': return [r.left + r.width / 2 + sx, r.top + sy];
+        case 'bottom': return [r.left + r.width / 2 + sx, r.bottom + sy];
+        default: return [r.left + r.width / 2 + sx, r.top + r.height / 2 + sy];
+    }
+}
+function drawLeaders(root = document) {
+    const notes = Array.from(root.querySelectorAll('[data-leader-to]')).filter((n) => n.dataset.leaderTo);
+    let svg = document.getElementById('leader-layer');
+    if (!svg) {
+        svg = document.createElementNS(NS, 'svg');
+        svg.id = 'leader-layer';
+        svg.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(svg);
+    }
+    // measure the page without this layer: sized to its own height, it kept growing the page
+    svg.setAttribute('width', '0');
+    svg.setAttribute('height', '0');
+    const W = document.documentElement.scrollWidth, H = document.documentElement.scrollHeight;
+    svg.setAttribute('width', String(W));
+    svg.setAttribute('height', String(H));
+    svg.replaceChildren();
+    if (innerWidth < 900)
+        return;
+    const sx = scrollX, sy = scrollY;
+    for (const note of notes) {
+        const target = document.getElementById(note.dataset.leaderTo);
+        if (!target || note.offsetParent === null || target.getClientRects().length === 0)
+            continue;
+        if (note.closest('[data-leaders-off]'))
+            continue;
+        const nr = note.getBoundingClientRect(), tr = target.getBoundingClientRect();
+        const tc = [tr.left + tr.width / 2, tr.top + tr.height / 2];
+        const nc = [nr.left + nr.width / 2, nr.top + nr.height / 2];
+        const horizontal = tc[0] > nr.right || tc[0] < nr.left;
+        const path = document.createElementNS(NS, 'path');
+        let x2, y2;
+        if (horizontal) {
+            // Route: out of the note's first line, along the gutter beside the
+            // annotated block, then under the target's line of text to the target.
+            const right = tc[0] > nc[0];
+            const block = target.closest('p, li, figure, svg, h1, h2, h3, [data-leader-block]') ?? target;
+            const br = block.getBoundingClientRect();
+            const x1 = (right ? nr.right + 8 : nr.left - 8) + sx;
+            const y1 = nr.top + 12 + sy;
+            let gx = right ? Math.max(br.left - 14, nr.right + 16) : Math.min(br.right + 14, nr.left - 16);
+            gx += sx;
+            const at = note.dataset.leaderAt || 'bottom';
+            [x2, y2] = at === 'bottom' ? [tc[0] + sx, tr.bottom + 3 + sy] : anchor(tr, at, sx, sy);
+            path.setAttribute('d', `M${x1},${y1} H${gx} V${y2} H${x2}`);
+        }
+        else {
+            // note directly above or below: straight drop
+            const below = tc[1] > nc[1];
+            const x1 = Math.min(Math.max(tc[0], nr.left + 12), nr.right - 12) + sx;
+            const y1 = (below ? nr.bottom + 8 : nr.top - 8) + sy;
+            [x2, y2] = [tc[0] + sx, (below ? tr.top - 3 : tr.bottom + 3) + sy];
+            path.setAttribute('d', `M${x1},${y1} V${(y1 + y2) / 2} H${x2} V${y2}`);
+        }
+        path.setAttribute('class', 'leader');
+        const dot = document.createElementNS(NS, 'circle');
+        dot.setAttribute('cx', String(x2));
+        dot.setAttribute('cy', String(y2));
+        dot.setAttribute('r', '3');
+        dot.setAttribute('class', 'leader-end');
+        if (note.closest('.ground-ink')) {
+            path.classList.add('leader--inv');
+            dot.classList.add('leader--inv');
+        }
+        svg.append(path, dot);
+    }
+}
+function initLeaders() {
+    let raf = 0;
+    const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => drawLeaders()); };
+    redraw();
+    addEventListener('resize', redraw);
+    addEventListener('load', redraw);
+    document.fonts?.ready.then(redraw);
+    if ('ResizeObserver' in window)
+        new ResizeObserver(redraw).observe(document.body);
+    window.__redrawLeaders = redraw;
+}
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Entrances: 14px rise, staggered via --d set in markup.
+const rise = document.querySelectorAll('.rise');
+if (reduce || !('IntersectionObserver' in window)) {
+    rise.forEach((el) => el.classList.add('is-in'));
+}
+else {
+    const io = new IntersectionObserver((entries) => {
+        for (const e of entries)
+            if (e.isIntersecting) {
+                e.target.classList.add('is-in');
+                io.unobserve(e.target);
+            }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    rise.forEach((el) => io.observe(el));
+}
+initLeaders();
+
+
+// Sortable tables: any <table data-sortable> whose header cells contain a
+// <button data-sort="text|num">. Keyboard-usable buttons; aria-sort updated.
+for (const table of document.querySelectorAll('table[data-sortable]')) {
+    const tbody = table.tBodies[0];
+    table.querySelectorAll('th button[data-sort]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const th = btn.closest('th');
+            const col = Array.from(th.parentElement.children).indexOf(th);
+            const asc = th.getAttribute('aria-sort') !== 'ascending';
+            table.querySelectorAll('th').forEach((h) => h.removeAttribute('aria-sort'));
+            th.setAttribute('aria-sort', asc ? 'ascending' : 'descending');
+            const num = btn.dataset.sort === 'num';
+            const key = (r) => {
+                const c = r.cells[col];
+                const v = c.dataset.value ?? c.textContent ?? '';
+                return num ? parseFloat(v.replace(/,/g, '')) : v.toLowerCase();
+            };
+            // the "no results" row has one cell: it stays out of the sort, at the end
+            const empty = tbody.querySelector('[data-dsx-empty]');
+            const rows = Array.from(tbody.rows).filter((r) => r !== empty).sort((a, b) => {
+                const x = key(a), y = key(b);
+                return (x < y ? -1 : x > y ? 1 : 0) * (asc ? 1 : -1);
+            });
+            tbody.append(...rows);
+            if (empty) tbody.append(empty);
+        });
+    });
+}
+
+// Citation copy buttons: copy the plain text of the citation next to them.
+document.querySelectorAll('[data-cite-copy]').forEach((b) => b.addEventListener('click', async () => {
+    const text = b.parentElement.querySelector('[data-cite]').textContent.trim();
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select and copy'; }
+    setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+}));
+
+// Dataset search + live autocomplete recommendations.
+// Suggestions use the same catalog-backed rows as the existing dataset table.
+const dsxQ = document.querySelector('[data-dsx-q]');
+
+if (dsxQ) {
+    const rows = Array.from(document.querySelectorAll('[data-dsx-row]'));
+    const empty = document.querySelector('[data-dsx-empty]');
+    const count = document.querySelector('[data-dsx-count]');
+    const suggestions = document.querySelector('#dsx-suggestions');
+    const allBtn = document.querySelector('[data-dsx-all]');
+    const LIMIT = 5;
+    let expanded = false;
+    let matches = [];
+    let activeIndex = -1;
+
+    const titleOf = (row) => row.querySelector('td a')?.textContent.trim() || '';
+
+    const closeSuggestions = () => {
+        suggestions.hidden = true;
+        suggestions.replaceChildren();
+        dsxQ.setAttribute('aria-expanded', 'false');
+        dsxQ.removeAttribute('aria-activedescendant');
+        activeIndex = -1;
+    };
+
+    const apply = () => {
+        const words = dsxQ.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+        let shown = 0;
+
+        const searching = words.length > 0;
+        let matched = 0;
+        for (const row of document.querySelectorAll('[data-dsx-row]')) {   // current (sorted) order
+            const searchable = row.dataset.search || '';
+            const hit = words.every((word) => searchable.includes(word));
+            if (hit) matched++;
+            // without a search the table shows the first five, unless expanded
+            const visible = hit && (searching || expanded || matched <= LIMIT);
+            row.hidden = !visible;
+            if (visible) shown++;
+        }
+
+        if (empty) empty.hidden = shown > 0;
+        if (count) count.textContent = searching ? `${shown} of ${rows.length} datasets match` : `Showing ${shown} of ${rows.length} datasets`;
+        if (allBtn) allBtn.parentElement.hidden = searching || rows.length <= LIMIT;
+    };
+
+    const renderSuggestions = () => {
+        const query = dsxQ.value.trim().toLowerCase();
+        closeSuggestions();
+        matches = [];
+        if (!query) return;
+
+        matches = rows
+            .map((row) => ({
+                row,
+                title: titleOf(row),
+                searchable: row.dataset.search || '',
+                theme: row.dataset.theme || ''
+            }))
+            // Match the beginning of every dataset title for any letter A-Z.
+            // Return every matching dataset; do not cap the recommendation list.
+            .filter((item) => item.searchable.includes(query))
+            .sort((a, b) => Number(!a.title.toLowerCase().startsWith(query)) - Number(!b.title.toLowerCase().startsWith(query)) || Number(!a.title.toLowerCase().includes(query)) - Number(!b.title.toLowerCase().includes(query)) || a.title.localeCompare(b.title))
+            .slice(0, 6);
+
+        if (!matches.length) {
+            const message = document.createElement('div');
+            message.className = 'dsx-suggestion-empty';
+            message.textContent = 'No matching datasets found';
+            suggestions.append(message);
+        } else {
+            matches.forEach((item, index) => {
+                const option = document.createElement('button');
+                option.type = 'button';
+                option.className = 'dsx-suggestion';
+                option.id = `dsx-option-${index}`;
+                option.setAttribute('role', 'option');
+                option.setAttribute('aria-selected', 'false');
+                option.dataset.suggestionIndex = String(index);
+
+                const title = document.createElement('span');
+                title.className = 'dsx-suggestion-title';
+                title.textContent = item.title;
+
+                const meta = document.createElement('span');
+                meta.className = 'dsx-suggestion-meta';
+                meta.textContent = item.theme;
+
+                option.append(title, meta);
+                suggestions.append(option);
+            });
+        }
+
+        suggestions.hidden = false;
+        dsxQ.setAttribute('aria-expanded', 'true');
+    };
+
+    const selectSuggestion = (index) => {
+        const item = matches[index];
+        const link = item?.row.querySelector('td a');
+        if (link?.href) window.location.href = link.href;
+    };
+
+    dsxQ.addEventListener('input', () => {
+        apply();
+        renderSuggestions();
+    });
+
+    dsxQ.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            closeSuggestions();
+            return;
+        }
+        if (suggestions.hidden || !matches.length) return;
+
+        if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            activeIndex = Math.min(activeIndex + 1, matches.length - 1);
+        } else if (event.key === 'ArrowUp') {
+            event.preventDefault();
+            activeIndex = activeIndex <= 0 ? 0 : activeIndex - 1;
+        } else if (event.key === 'Enter' && activeIndex >= 0) {
+            event.preventDefault();
+            selectSuggestion(activeIndex);
+            return;
+        } else {
+            return;
+        }
+
+        suggestions.querySelectorAll('[role="option"]').forEach((option, index) => {
+            option.setAttribute('aria-selected', String(index === activeIndex));
+        });
+        dsxQ.setAttribute('aria-activedescendant', `dsx-option-${activeIndex}`);
+        suggestions.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
+    });
+
+    suggestions.addEventListener('click', (event) => {
+        const option = event.target.closest('[data-suggestion-index]');
+        if (option) selectSuggestion(Number(option.dataset.suggestionIndex));
+    });
+
+    document.addEventListener('click', (event) => {
+        if (!event.target.closest('.dsx-autocomplete')) closeSuggestions();
+    });
+
+    allBtn?.addEventListener('click', () => {
+        expanded = !expanded;
+        document.querySelector('[data-dsx-all-label]').textContent = expanded ? 'Show the first five' : `Show all ${rows.length} datasets`;
+        allBtn.querySelector('.btn-arrow').textContent = expanded ? '↑' : '↓';
+        apply();
+    });
+    document.querySelectorAll('[data-dsx-try]').forEach((b) => b.addEventListener('click', () => {
+        dsxQ.value = b.dataset.dsxTry;
+        apply();
+        renderSuggestions();
+        dsxQ.focus();
+    }));
+    // re-apply the five-row limit after the table is sorted
+    const tbody = rows[0]?.parentElement;
+    if (tbody) new MutationObserver(() => apply()).observe(tbody, { childList: true });
+    // "/" jumps to the search box
+    document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && !/input|textarea|select/i.test(document.activeElement?.tagName ?? '')) { e.preventDefault(); dsxQ.focus(); }
+    });
+    apply();
+
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) {
+        dsxQ.value = q;
+        apply();
+        renderSuggestions();
+    }
+}
+
+    </script></body></html>

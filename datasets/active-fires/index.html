@@ -1,0 +1,630 @@
+<!DOCTYPE html><html lang="en" data-base="/BN-Website-preview"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Satellite fire detections by district · Bharatnomy</title><meta name="description" content="One row per district per year: number of vegetation fires detected by NASA's MODIS satellites (Terra and Aqua), in total and by season. Used as a measure of crop-residue and forest burning. Counted by Bharatnomy from NASA FIRMS."><link rel="canonical" href="https://sarveshkant2003-afk.github.io/BN-Website-preview/datasets/active-fires/"><link rel="icon" href="/BN-Website-preview/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/BN-Website-preview/apple-touch-icon.png"><meta name="theme-color" content="#F2F3EF"><script>document.documentElement.classList.add('js');</script><link rel="stylesheet" href="/BN-Website-preview/_astro/site.CTfJH18O.css"><link rel="stylesheet" href="/BN-Website-preview/_astro/400.DrEZDAEL.css"><link rel="stylesheet" href="/BN-Website-preview/_astro/_..Bu3cKc5V.css"></head><body class="" data-base="/BN-Website-preview"><a class="skip" href="#main">Skip to content</a><header class="strip"><div class="lens-band" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><div class="strip-row"><a href="/BN-Website-preview/" class="strip-mark" aria-label="Bharatnomy, home"><svg class="strip-logo" viewBox="0 0 720 720" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="360" cy="360" r="360" fill="#426BD0"></circle><path fill="#fff" d="M259.5 207 346.5 207 390 282.3 346.5 357.7 303 282.3 216 433 172.5 508.4 129 433ZM216 433 303 433 346.5 357.7 390 433 346.5 508.4 259.5 508.4ZM433.5 207 520.5 207 564 282.3 520.5 357.7 477 282.3 390 433 346.5 357.7ZM390 433 477 433 520.5 357.7 564 433 520.5 508.4 433.5 508.4Z"></path></svg>BHARATNOMY</a><nav class="strip-nav" aria-label="Main"><ul><li><a href="/BN-Website-preview/research" class="label">Research</a></li><li><a href="/BN-Website-preview/datasets" class="label" aria-current="page">Datasets<svg class="strip-underline" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><path d="M1,3.6 C18,2.2 36,4.6 55,3.1 S88,2.4 99,3.8"></path></svg></a></li><li><a href="/BN-Website-preview/dashboard" class="label">Dashboards</a></li><li><a href="/BN-Website-preview/atlas" class="label">Atlas</a></li><li><a href="/BN-Website-preview/about" class="label">About</a></li><li><a href="/BN-Website-preview/careers" class="label">Careers</a></li></ul></nav><div class="strip-actions"><button class="theme-toggle label" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-toggle-icon" aria-hidden="true">◐</span><span data-theme-label>Dark</span></button><button class="strip-contents label" type="button" data-contents-toggle aria-expanded="false" aria-controls="contents">Contents</button></div></div><nav id="contents" class="contents" aria-label="Contents" hidden inert><div class="contents-head"><p class="label">BHARATNOMY · CONTENTS</p><button class="label contents-close" type="button" data-contents-close>Close</button></div><ol class="contents-list"><li><a href="/BN-Website-preview/"><span class="contents-title display">Home</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-000</span></a></li><li><a href="/BN-Website-preview/research"><span class="contents-title display">Research</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-RES</span></a></li><li><a href="/BN-Website-preview/datasets" aria-current="page"><span class="contents-title display">Datasets</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-DATA</span></a></li><li><a href="/BN-Website-preview/dashboard"><span class="contents-title display">Dashboards</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-DASH</span></a></li><li><a href="/BN-Website-preview/atlas"><span class="contents-title display">Atlas</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-ATLAS</span></a></li><li><a href="/BN-Website-preview/about"><span class="contents-title display">About</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-ABT</span></a></li><li><a href="/BN-Website-preview/careers"><span class="contents-title display">Careers</span><span class="contents-dots" aria-hidden="true"></span><span class="label">BN-JOB</span></a></li></ol></nav></header><script>
+
+// -------------------------------------------------------
+// Always start a refreshed page at the top
+// -------------------------------------------------------
+
+(() => {
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+
+  const isReload = () => {
+    try {
+      return performance.getEntriesByType('navigation')[0]?.type === 'reload';
+    } catch {
+      return false;
+    }
+  };
+
+  const resetReloadScroll = () => {
+    if (!isReload()) return;
+
+    window.scrollTo(0, 0);
+
+    requestAnimationFrame(() => window.scrollTo(0, 0));
+
+    setTimeout(() => window.scrollTo(0, 0), 0);
+  };
+
+  window.addEventListener('pageshow', resetReloadScroll);
+  resetReloadScroll();
+})();
+
+
+// -------------------------------------------------------
+// Theme Toggle
+// -------------------------------------------------------
+
+(() => {
+  const KEY = 'bharatnomy-theme-v1';
+  const DAY = 24 * 60 * 60 * 1000;
+
+  const readTheme = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+
+      if (!saved || !saved.expiresAt || Date.now() >= saved.expiresAt) {
+        localStorage.removeItem(KEY);
+        return 'light';
+      }
+
+      return saved.theme === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  };
+
+  const applyTheme = (theme, persist = false) => {
+    document.documentElement.dataset.theme = theme;
+
+    document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(theme === 'dark'));
+
+      button.setAttribute(
+        'aria-label',
+        theme === 'dark'
+          ? 'Switch to light mode'
+          : 'Switch to dark mode'
+      );
+
+      const label = button.querySelector('[data-theme-label]');
+
+      if (label) {
+        label.textContent = theme === 'dark' ? 'Light' : 'Dark';
+      }
+
+      const icon = button.querySelector('.theme-toggle-icon');
+
+      if (icon) {
+        icon.textContent = theme === 'dark' ? '☀' : '◐';
+      }
+    });
+
+    if (persist) {
+      try {
+        localStorage.setItem(
+          KEY,
+          JSON.stringify({
+            theme,
+            expiresAt: Date.now() + DAY
+          })
+        );
+      } catch {}
+    }
+  };
+
+  applyTheme(readTheme());
+
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+
+    if (!(target instanceof Element)) return;
+
+    const button = target.closest('[data-theme-toggle]');
+
+    if (!button) return;
+
+    applyTheme(
+      document.documentElement.dataset.theme === 'dark'
+        ? 'light'
+        : 'dark',
+      true
+    );
+  });
+
+  window.addEventListener('storage', (event) => {
+    if (event.key === KEY) {
+      applyTheme(readTheme());
+    }
+  });
+})();
+
+
+// -------------------------------------------------------
+// Contents Menu Toggle
+// -------------------------------------------------------
+
+(() => {
+  const contents = document.getElementById('contents');
+  const toggleButton = document.querySelector('[data-contents-toggle]');
+  const closeButton = document.querySelector('[data-contents-close]');
+
+  if (!contents || !toggleButton || !closeButton) return;
+
+  const openContents = () => {
+    contents.hidden = false;
+    contents.inert = false;
+    toggleButton.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const closeContents = () => {
+    contents.hidden = true;
+    contents.inert = true;
+    toggleButton.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  };
+
+  toggleButton.addEventListener('click', (event) => {
+    event.preventDefault();
+
+    if (contents.hidden) {
+      openContents();
+    } else {
+      closeContents();
+    }
+  });
+
+  closeButton.addEventListener('click', (event) => {
+    event.preventDefault();
+    closeContents();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !contents.hidden) {
+      closeContents();
+    }
+  });
+
+  contents.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeContents);
+  });
+
+  // Ensure the menu always starts closed
+  closeContents();
+})();
+
+</script><main id="main"><article class="lab sheet lab--plain"><header class="lab-head"><p class="label soft"><a href="/BN-Website-preview/datasets">Datasets</a> / BN-DATA-ENV-003</p><h1 class="display t-xl">Satellite fire detections by district</h1><p class="label lab-cover">MAHARASHTRA · 35 DISTRICTS · 2001 to 2025 · CLIMATE ADAPTATION &amp; RESILIENCE</p></header><div class="lab-main"><p class="t-lead lab-summary">One row per district per year: number of vegetation fires detected by NASA's MODIS satellites (Terra and Aqua), in total and by season. Used as a measure of crop-residue and forest burning. Counted by Bharatnomy from NASA FIRMS.</p><section class="lab-sec" aria-labelledby="g-what"><h2 id="g-what" class="display t-m">What is in it</h2><p>875 rows and 14 columns, covering 35 of Maharashtra's districts, 2001 to 2025.</p><ul><li>Warehouse folder <a href="https://github.com/sarveshkant2003-afk/bharatnomy-data/tree/ff7d662c4206e81ed483c708cd23a4ab4c946d2c/ENV_active-fires_2001-to-2025_STATES_BNY_DIST" class="ext"><code>ENV_active-fires_2001-to-2025_STATES_BNY_DIST</code></a> at commit <code>ff7d662c4206</code></li><li>Filtered to <code>lgd_state_code</code> and cleaned by <code>build.py</code> in this repo. Files: <code>ENV_active-fires_2001-to-2025_MH_BNY_DIST.csv</code>, <code>ENV_active-fires_2001-to-2025_MH_BNY_DIST.json</code>.</li></ul></section><section class="lab-sec" aria-labelledby="g-how"><h2 id="g-how" class="display t-m">How it is computed</h2><p>Each detection of type 0 (presumed vegetation fire) is placed in the Census 2011 district whose boundary contains it. Detections of type 2 (static industrial heat sources such as steel plants) and 3 (offshore) are left out. Counts are by date of detection.</p></section><section class="lab-sec" aria-labelledby="g-cols"><h2 id="g-cols" class="display t-m">Columns</h2><div class="table-wrap"><table class="dense"><thead><tr><th scope="col">Column</th><th scope="col">Meaning</th><th scope="col">Unit</th></tr></thead><tbody><tr><td><code>state_ut</code></td><td>State/UT today (Telangana and Ladakh districts are under their current state)</td><td class="mono">–</td></tr><tr><td><code>lgd_state_code</code></td><td>State/UT today (Telangana and Ladakh districts are under their current state)</td><td class="mono">–</td></tr><tr><td><code>district</code></td><td>District by its current name and LGD code (from <a href="https://github.com/sarveshkant2003-afk/bharatnomy-data/tree/ff7d662c4206e81ed483c708cd23a4ab4c946d2c/_reference/geography.csv" class="ext"><code>_reference/geography.csv</code></a>)</td><td class="mono">–</td></tr><tr><td><code>lgd_district_code</code></td><td>District by its current name and LGD code (from <a href="https://github.com/sarveshkant2003-afk/bharatnomy-data/tree/ff7d662c4206e81ed483c708cd23a4ab4c946d2c/_reference/geography.csv" class="ext"><code>_reference/geography.csv</code></a>)</td><td class="mono">–</td></tr><tr><td><code>year</code></td><td>Calendar year</td><td class="mono">–</td></tr><tr><td><code>fire_detections</code></td><td>Vegetation fire detections in the year (count)</td><td class="mono">–</td></tr><tr><td><code>fire_detections_confidence_30_plus</code></td><td>Detections with confidence 30% or more (FIRMS "nominal" and "high"); the rest are low-confidence</td><td class="mono">–</td></tr><tr><td><code>fire_detections_jan_feb</code></td><td>Detections by season; they add up to <code>fire_detections</code></td><td class="mono">–</td></tr><tr><td><code>fire_detections_mar_may</code></td><td>Detections by season; they add up to <code>fire_detections</code></td><td class="mono">–</td></tr><tr><td><code>fire_detections_jun_sep</code></td><td>Detections by season; they add up to <code>fire_detections</code></td><td class="mono">–</td></tr><tr><td><code>fire_detections_oct_dec</code></td><td>Detections by season; they add up to <code>fire_detections</code></td><td class="mono">–</td></tr><tr><td><code>share_mar_may_pct</code></td><td>Share of the year's fire detections in March-May (forest fire season), %</td><td class="mono">%</td></tr><tr><td><code>share_oct_dec_pct</code></td><td>Share in October-December (kharif crop-residue burning season), %</td><td class="mono">%</td></tr><tr><td><code>rank_in_state_year</code></td><td>District's rank within its state that year, 1 = most fire detections</td><td class="mono">–</td></tr></tbody></table></div></section><section class="lab-sec" aria-labelledby="g-notes"><h2 id="g-notes" class="display t-m">Notes and caveats</h2><ul><li><strong>Detections, not fires or area burnt.</strong> A large fire can be detected several times, and small or short fires and fires under cloud are missed. Use the counts to compare places and years.</li><li>The data do not say whether a fire is on farmland; crop-residue burning shows up as the October-December peak in Punjab and Haryana and the March-May peak elsewhere.</li><li><strong>2011 boundaries:</strong> a district split after 2011 is counted in its parent (Palghar in Thane). Districts with no detection in a year have 0.</li><li>2000 is left out (MODIS starts in November 2000). Each year 119 to 760 detections fall outside every district polygon (on coasts, borders and in an area the map leaves without a district code in Jammu &amp; Kashmir).</li><li>Checks (5 Nov 2026): 16,000 rows = 640 districts x 25 years; seasons add up to the annual total in every row.</li></ul></section><section class="lab-sec" aria-labelledby="g-src"><h2 id="g-src" class="display t-m">Source</h2><ul><li><strong>Data:</strong> NASA Fire Information for Resource Management System (FIRMS), MODIS Collection 6.1 active fire detections (1 km), India country files</li><li><strong>Link:</strong> https://firms.modaps.eosdis.nasa.gov/country/ (files <code>data/country/modis/&lt;year&gt;/modis_&lt;year&gt;_India.csv</code>)</li><li><strong>Downloaded:</strong> 5 Nov 2026</li><li><strong>District boundaries:</strong> Census 2011 district map from DataMeet (see <a href="https://github.com/sarveshkant2003-afk/bharatnomy-data/tree/ff7d662c4206e81ed483c708cd23a4ab4c946d2c/_sources/datameet-maps/" class="ext"><code>_sources/datameet-maps/</code></a>)</li><li><strong>Original files:</strong> <a href="https://github.com/sarveshkant2003-afk/bharatnomy-data/tree/ff7d662c4206e81ed483c708cd23a4ab4c946d2c/_sources/nasa-firms/" class="ext"><code>_sources/nasa-firms/</code></a> (not committed, 31 MB; <code>pipelines/nasa-firms/fetch_firms.sh</code> downloads them)</li><li><strong>Script:</strong> <a href="https://github.com/sarveshkant2003-afk/bharatnomy-data/tree/ff7d662c4206e81ed483c708cd23a4ab4c946d2c/pipelines/nasa-firms/build_district_fires.py" class="ext"><code>pipelines/nasa-firms/build_district_fires.py</code></a></li></ul><p>This release is built from the data repo at commit <a href="https://github.com/Bharatnomy-in/BN-FRONT/tree/fe73149161e1e78da818c30b23e78b63491b3fd8/states/maharashtra/climate-adaptation/ENV_active-fires_2001-to-2025_MH_BNY_DIST"><code>fe73149</code></a> (01 DEC 2026). Any change to the data or method will be listed here with its date.</p></section><section class="lab-sec" aria-labelledby="g-cite"><h2 id="g-cite" class="display t-m">How to cite</h2><div class="cite" id="cite-active-fires">
+    <p class="label cite-style">Chicago style · notes and bibliography</p>
+    <div class="cite-row"><p class="label soft">Bibliography</p><p class="cite-text" data-cite>Bharatnomy. <cite>Satellite Fire Detections by District, Maharashtra</cite>. Dataset BN-DATA-ENV-003, version fe73149. Bharatnomy, December 1, 2026. https://sarveshkant2003-afk.github.io/BN-Website-preview/datasets/active-fires/.</p><button type="button" class="cite-copy label" data-cite-copy>Copy</button></div>
+    <div class="cite-row"><p class="label soft">First note</p><p class="cite-text" data-cite>1. Bharatnomy, <cite>Satellite Fire Detections by District, Maharashtra</cite>, dataset BN-DATA-ENV-003, version fe73149 (Bharatnomy, December 1, 2026), https://sarveshkant2003-afk.github.io/BN-Website-preview/datasets/active-fires/.</p><button type="button" class="cite-copy label" data-cite-copy>Copy</button></div>
+    <div class="cite-row"><p class="label soft">Later notes</p><p class="cite-text" data-cite>2. Bharatnomy, <cite>Satellite Fire Detections by District</cite>.</p><button type="button" class="cite-copy label" data-cite-copy>Copy</button></div>
+    <p class="label cite-style">Chicago style · author-date</p>
+    <div class="cite-row"><p class="label soft">Reference list</p><p class="cite-text" data-cite>Bharatnomy. 2026. <cite>Satellite Fire Detections by District, Maharashtra</cite>. Dataset BN-DATA-ENV-003, version fe73149. Bharatnomy. https://sarveshkant2003-afk.github.io/BN-Website-preview/datasets/active-fires/.</p><button type="button" class="cite-copy label" data-cite-copy>Copy</button></div>
+    <div class="cite-row"><p class="label soft">In the text</p><p class="cite-text" data-cite>(Bharatnomy 2026)</p><button type="button" class="cite-copy label" data-cite-copy>Copy</button></div>
+    <p class="soft cite-foot">The figures come from NASA Fire Information for Resource Management System; when your argument rests on them, cite that source too. Licence: CC BY 4.0.</p>
+  </div></section></div><aside class="lab-side"><div class="lab-side-inner"><section class="panel" aria-label="BN-DATA-ENV-003 · COVERAGE" data-tone="clm"><span class="panel-plus" aria-hidden="true">+</span><h3 class="label panel-title">BN-DATA-ENV-003 · COVERAGE</h3><dl class="panel-rows"><div class="panel-row"><dt class="label soft">Districts</dt><dd class="panel-val num">35<span class="label soft panel-note">2011 BOUNDARIES</span></dd></div><div class="panel-row"><dt class="label soft">Period</dt><dd class="panel-val num">2001 to 2025</dd></div><div class="panel-row"><dt class="label soft">Rows</dt><dd class="panel-val num">875</dd></div><div class="panel-row"><dt class="label soft">Columns</dt><dd class="panel-val num">14</dd></div><div class="panel-row"><dt class="label soft">Licence</dt><dd class="panel-val num">CC BY 4.0</dd></div></dl><p class="label soft panel-foot">DATA @ fe73149</p></section><div class="lab-go"><a href="/BN-Website-preview/atlas?dataset=active-fires" class="btn"><span>Map</span><span class="btn-arrow" aria-hidden="true">→</span></a></div><div class="lab-dl"><a href="/BN-Website-preview/data/active-fires/ENV_active-fires_2001-to-2025_MH_BNY_DIST.zip" class="btn btn--primary" download><span>Zip · CSV + JSON + README · 39 KB</span><span class="btn-arrow" aria-hidden="true">↓</span></a><a href="/BN-Website-preview/data/active-fires/ENV_active-fires_2001-to-2025_MH_BNY_DIST.csv" class="btn" download><span>CSV · 53 KB</span><span class="btn-arrow" aria-hidden="true">↓</span></a><a href="/BN-Website-preview/data/active-fires/ENV_active-fires_2001-to-2025_MH_BNY_DIST.json" class="btn" download><span>JSON · 307 KB</span><span class="btn-arrow" aria-hidden="true">↓</span></a><a href="/BN-Website-preview/data/active-fires/README.md" class="btn" download><span>README (.md)</span><span class="btn-arrow" aria-hidden="true">↓</span></a></div><p class="lab-links mono"><a class="ext" href="https://firms.modaps.eosdis.nasa.gov/country/">Original source</a></p><span class="sticker sticker--paper" style="--tilt:0.6deg">CITE AS: BHARATNOMY (2026)</span></div></aside></article></main><footer class="back"><div class="back-inner"><div class="back-brand"><svg class="back-logo" viewBox="0 0 720 720" width="40" height="40" aria-hidden="true" focusable="false"><circle cx="360" cy="360" r="360" fill="#426BD0"></circle><path fill="#fff" d="M259.5 207 346.5 207 390 282.3 346.5 357.7 303 282.3 216 433 172.5 508.4 129 433ZM216 433 303 433 346.5 357.7 390 433 346.5 508.4 259.5 508.4ZM433.5 207 520.5 207 564 282.3 520.5 357.7 477 282.3 390 433 346.5 357.7ZM390 433 477 433 520.5 357.7 564 433 520.5 508.4 433.5 508.4Z"></path></svg><p class="back-about">Independent, evidence-based research on India's economy, for citizens and market actors.</p><p class="back-mail"><a href="mailto:namaste@bharatnomy.com">namaste@bharatnomy.com</a><br><span class="soft">We only write when there is something real to share.</span></p></div><nav class="back-nav" aria-label="Footer"><div class="back-group"><p class="label soft">Explore</p><ul class="mono"><li><a href="/BN-Website-preview/research">Research</a></li><li><a href="/BN-Website-preview/datasets">Datasets</a></li><li><a href="/BN-Website-preview/dashboard">Dashboards</a></li><li><a href="/BN-Website-preview/atlas">Atlas</a></li></ul></div><div class="back-group"><p class="label soft">Company</p><ul class="mono"><li><a href="/BN-Website-preview/about">About</a></li><li><a href="/BN-Website-preview/careers">Careers</a></li></ul></div><div class="back-group"><p class="label soft">Data</p><ul class="mono"><li><a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></li><li><a href="/BN-Website-preview/datasets#how-to-cite">How to cite</a></li><li><a href="https://github.com/Bharatnomy-in/BN-FRONT">Source repository</a></li></ul></div></nav><div class="back-base"><p class="mono soft">© 2026 Bharatnomy. We maintain no partisan political affiliation.</p><p class="stamp label"><a href="https://github.com/Bharatnomy-in/BN-FRONT/tree/fe73149161e1e78da818c30b23e78b63491b3fd8" class="stamp-link">DATA @ fe73149</a> · BUILT 01 DEC 2026</p></div><!-- the wordmark, fitted to the content width and standing on the bottom edge
+         (viewBox = the letters' own ink box at 100px: 4..487 wide, 81 tall) --><svg class="back-mark" viewBox="4 0 483 81" preserveAspectRatio="xMinYMax meet" aria-hidden="true" focusable="false"><text x="0" y="81" letter-spacing="-1.5">BHARATNOMY</text></svg></div></footer><script>
+// Dataset graph: a small force layout (repulsion, springs, a pull to the centre),
+// drawn in SVG. Hover or focus a node to light up its neighbours; drag to move.
+(() => {
+  const root = document.querySelector('[data-dsx-graph]');
+  if (!root) return;
+  const NS = 'http://www.w3.org/2000/svg';
+  const data = JSON.parse(root.querySelector('[data-graph-data]').textContent);
+  const svg = root.querySelector('[data-graph-svg]'), gL = svg.querySelector('[data-graph-links]'), gN = svg.querySelector('[data-graph-nodes]');
+  const tip = root.querySelector('[data-graph-tip]');
+  const W = 1200, H = 620, reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const byId = new Map();
+  const R = { ds: 13, theme: 8, src: 5 };
+  data.nodes.forEach((n, i) => {
+    const a = i * 2.39996, r = 40 + 9 * i; // golden-angle spiral start, so every load settles the same way
+    Object.assign(n, { x: W / 2 + r * Math.cos(a), y: H / 2 + r * Math.sin(a) * 0.7, vx: 0, vy: 0, r: R[n.kind], nb: new Set([n.id]) });
+    byId.set(n.id, n);
+  });
+  const links = data.links.map((l) => ({ ...l, a: byId.get(l.s), b: byId.get(l.t) }));
+  links.forEach((l) => { l.a.nb.add(l.b.id); l.b.nb.add(l.a.id); });
+  const on = { topic: true, theme: true, src: true };
+  const REST = { topic: 240, theme: 180, src: 110 }, K = { topic: 0.04, theme: 0.025, src: 0.05 };
+
+  for (const l of links) {
+    l.el = document.createElementNS(NS, 'line');
+    l.el.setAttribute('class', `g-link g-link--${l.kind}`);
+    gL.appendChild(l.el);
+  }
+  for (const n of data.nodes) {
+    const g = document.createElementNS(NS, n.kind === 'ds' ? 'a' : 'g');
+    g.setAttribute('class', `g-node g-node--${n.kind === 'ds' ? 'ds' : 'hub g-node--' + n.kind}${n.tone ? ' g-tone-' + n.tone : ''}`);
+    if (n.kind === 'ds') { g.setAttribute('href', n.href); g.setAttribute('aria-label', `${n.label}, ${n.theme}, ${n.period}`); }
+    const big = n.kind === 'ds' ? `<circle class="g-halo" r="${n.r + 12}"/>` : '';
+    g.innerHTML = `${big}<circle r="${n.r}"/><text x="0" y="${n.r + 15}" text-anchor="middle"></text>`;
+    g.querySelector('text').textContent = n.label;
+    n.el = g; gN.appendChild(g);
+  }
+
+  let alpha = 1;
+  const tick = () => {
+    const ns = data.nodes;
+    for (let i = 0; i < ns.length; i++) for (let j = i + 1; j < ns.length; j++) {
+      const p = ns[i], q = ns[j]; let dx = q.x - p.x, dy = q.y - p.y, d2 = Math.max(dx * dx + dy * dy, 400);
+      const f = (p.kind === 'ds' && q.kind === 'ds' ? 40000 : 14000) / d2 * alpha, d = Math.sqrt(d2);
+      dx /= d; dy /= d; p.vx -= dx * f; p.vy -= dy * f; q.vx += dx * f; q.vy += dy * f;
+    }
+    for (const l of links) {
+      if (!on[l.kind]) continue;
+      const dx = l.b.x - l.a.x, dy = l.b.y - l.a.y, d = Math.hypot(dx, dy) || 1, f = (d - REST[l.kind]) * K[l.kind] * alpha;
+      l.a.vx += dx / d * f; l.a.vy += dy / d * f; l.b.vx -= dx / d * f; l.b.vy -= dy / d * f;
+    }
+    for (const n of ns) {
+      n.vx += (W / 2 - n.x) * 0.0008 * alpha; n.vy += (H / 2 - n.y) * 0.005 * alpha;
+      if (n.fixed) { n.vx = n.vy = 0; continue; }
+      n.vx *= 0.82; n.vy *= 0.82;
+      const sp = Math.hypot(n.vx, n.vy); if (sp > 30) { n.vx *= 30 / sp; n.vy *= 30 / sp; }
+      n.x += n.vx; n.y += n.vy;
+      n.x = Math.max(90, Math.min(W - 90, n.x)); n.y = Math.max(40, Math.min(H - 40, n.y));
+    }
+    alpha = Math.max(alpha * 0.985, 0.002);
+  };
+  const draw = () => {
+    for (const l of links) { l.el.setAttribute('x1', l.a.x.toFixed(1)); l.el.setAttribute('y1', l.a.y.toFixed(1)); l.el.setAttribute('x2', l.b.x.toFixed(1)); l.el.setAttribute('y2', l.b.y.toFixed(1)); l.el.style.display = on[l.kind] ? '' : 'none'; }
+    for (const n of data.nodes) n.el.setAttribute('transform', `translate(${n.x.toFixed(1)},${n.y.toFixed(1)})`);
+  };
+  let raf = 0;
+  const run = () => { tick(); draw(); raf = alpha > 0.01 || drag ? requestAnimationFrame(run) : 0; };
+  const heat = (a) => { alpha = Math.max(alpha, a); if (reduce) { for (let i = 0; i < 400; i++) tick(); draw(); } else if (!raf) raf = requestAnimationFrame(run); };
+
+  // Hover / focus: light up a node and its neighbours.
+  const lit = (n) => {
+    root.classList.toggle('is-focus', !!n);
+    for (const m of data.nodes) m.el.classList.toggle('is-lit', !!n && n.nb.has(m.id));
+    for (const l of links) l.el.classList.toggle('is-lit', !!n && (l.a === n || l.b === n));
+    if (!n || n.kind !== 'ds') { tip.hidden = true; return; }
+    const why = links.filter((l) => l.kind === 'topic' && (l.a === n || l.b === n)).map((l) => `↔ ${(l.a === n ? l.b : l.a).label}: ${l.why}`);
+    tip.innerHTML = '';
+    const b = document.createElement('b'); b.textContent = `${n.code} · ${n.period}`; tip.appendChild(b);
+    for (const w of why) { const s = document.createElement('span'); s.textContent = w; s.style.display = 'block'; tip.appendChild(s); }
+    const box = svg.getBoundingClientRect(), rb = root.getBoundingClientRect();
+    tip.style.left = `${box.left - rb.left + n.x / W * box.width}px`;
+    tip.style.top = `${box.top - rb.top + (n.y - n.r) / H * box.height}px`;
+    tip.hidden = false;
+  };
+  data.nodes.forEach((n) => {
+    n.el.addEventListener('pointerenter', () => { if (!drag) lit(n); });
+    n.el.addEventListener('pointerleave', () => { if (!drag) lit(null); });
+    n.el.addEventListener('focus', () => lit(n));
+    n.el.addEventListener('blur', () => lit(null));
+  });
+
+  // Drag: pointer to viewBox coordinates.
+  let drag = null, moved = false;
+  const pt = (e) => { const m = svg.getScreenCTM().inverse(); return { x: (e.clientX * m.a + e.clientY * m.c + m.e), y: (e.clientX * m.b + e.clientY * m.d + m.f) }; };
+  svg.addEventListener('pointerdown', (e) => {
+    const g = e.target.closest('.g-node'); if (!g) return;
+    drag = data.nodes.find((n) => n.el === g); moved = false;
+    drag.fixed = true; svg.setPointerCapture(e.pointerId); svg.classList.add('is-dragging');
+    heat(0.3);
+  });
+  svg.addEventListener('pointermove', (e) => {
+    if (!drag) return; const p = pt(e);
+    if (Math.hypot(p.x - drag.x, p.y - drag.y) > 3) moved = true;
+    drag.x = p.x; drag.y = p.y; lit(drag); heat(0.3);
+  });
+  const end = () => { if (!drag) return; drag.fixed = false; drag = null; svg.classList.remove('is-dragging'); lit(null); heat(0.1); };
+  svg.addEventListener('pointerup', end); svg.addEventListener('pointercancel', end);
+  svg.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+
+  root.querySelectorAll('[data-gk]').forEach((cb) => cb.addEventListener('change', () => { on[cb.dataset.gk] = cb.checked; heat(0.6); draw(); }));
+  root.querySelector('[data-graph-reset]').addEventListener('click', () => {
+    data.nodes.forEach((n, i) => { const a = i * 2.39996, r = 40 + 9 * i; n.x = W / 2 + r * Math.cos(a); n.y = H / 2 + r * Math.sin(a) * 0.7; n.vx = n.vy = 0; });
+    heat(1);
+  });
+
+  // Settle off-screen first, then animate in when the graph scrolls into view.
+  for (let i = 0; i < (reduce ? 400 : 60); i++) tick();
+  draw();
+  if (!reduce) new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { heat(0.5); io.disconnect(); } }, { threshold: 0.2 }).observe(root);
+})();
+</script><script>
+// LeaderLine: dashed 1px ink line with an open-circle end, from a MarginNote to
+// the element it annotates. Positioned from geometry, recalculated on resize.
+// Hidden below 900px (CSS), where notes sit inline instead.
+const NS = 'http://www.w3.org/2000/svg';
+function anchor(r, side, sx, sy) {
+    switch (side) {
+        case 'left': return [r.left + sx, r.top + r.height / 2 + sy];
+        case 'right': return [r.right + sx, r.top + r.height / 2 + sy];
+        case 'top': return [r.left + r.width / 2 + sx, r.top + sy];
+        case 'bottom': return [r.left + r.width / 2 + sx, r.bottom + sy];
+        default: return [r.left + r.width / 2 + sx, r.top + r.height / 2 + sy];
+    }
+}
+function drawLeaders(root = document) {
+    const notes = Array.from(root.querySelectorAll('[data-leader-to]')).filter((n) => n.dataset.leaderTo);
+    let svg = document.getElementById('leader-layer');
+    if (!svg) {
+        svg = document.createElementNS(NS, 'svg');
+        svg.id = 'leader-layer';
+        svg.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(svg);
+    }
+    // measure the page without this layer: sized to its own height, it kept growing the page
+    svg.setAttribute('width', '0');
+    svg.setAttribute('height', '0');
+    const W = document.documentElement.scrollWidth, H = document.documentElement.scrollHeight;
+    svg.setAttribute('width', String(W));
+    svg.setAttribute('height', String(H));
+    svg.replaceChildren();
+    if (innerWidth < 900)
+        return;
+    const sx = scrollX, sy = scrollY;
+    for (const note of notes) {
+        const target = document.getElementById(note.dataset.leaderTo);
+        if (!target || note.offsetParent === null || target.getClientRects().length === 0)
+            continue;
+        if (note.closest('[data-leaders-off]'))
+            continue;
+        const nr = note.getBoundingClientRect(), tr = target.getBoundingClientRect();
+        const tc = [tr.left + tr.width / 2, tr.top + tr.height / 2];
+        const nc = [nr.left + nr.width / 2, nr.top + nr.height / 2];
+        const horizontal = tc[0] > nr.right || tc[0] < nr.left;
+        const path = document.createElementNS(NS, 'path');
+        let x2, y2;
+        if (horizontal) {
+            // Route: out of the note's first line, along the gutter beside the
+            // annotated block, then under the target's line of text to the target.
+            const right = tc[0] > nc[0];
+            const block = target.closest('p, li, figure, svg, h1, h2, h3, [data-leader-block]') ?? target;
+            const br = block.getBoundingClientRect();
+            const x1 = (right ? nr.right + 8 : nr.left - 8) + sx;
+            const y1 = nr.top + 12 + sy;
+            let gx = right ? Math.max(br.left - 14, nr.right + 16) : Math.min(br.right + 14, nr.left - 16);
+            gx += sx;
+            const at = note.dataset.leaderAt || 'bottom';
+            [x2, y2] = at === 'bottom' ? [tc[0] + sx, tr.bottom + 3 + sy] : anchor(tr, at, sx, sy);
+            path.setAttribute('d', `M${x1},${y1} H${gx} V${y2} H${x2}`);
+        }
+        else {
+            // note directly above or below: straight drop
+            const below = tc[1] > nc[1];
+            const x1 = Math.min(Math.max(tc[0], nr.left + 12), nr.right - 12) + sx;
+            const y1 = (below ? nr.bottom + 8 : nr.top - 8) + sy;
+            [x2, y2] = [tc[0] + sx, (below ? tr.top - 3 : tr.bottom + 3) + sy];
+            path.setAttribute('d', `M${x1},${y1} V${(y1 + y2) / 2} H${x2} V${y2}`);
+        }
+        path.setAttribute('class', 'leader');
+        const dot = document.createElementNS(NS, 'circle');
+        dot.setAttribute('cx', String(x2));
+        dot.setAttribute('cy', String(y2));
+        dot.setAttribute('r', '3');
+        dot.setAttribute('class', 'leader-end');
+        if (note.closest('.ground-ink')) {
+            path.classList.add('leader--inv');
+            dot.classList.add('leader--inv');
+        }
+        svg.append(path, dot);
+    }
+}
+function initLeaders() {
+    let raf = 0;
+    const redraw = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => drawLeaders()); };
+    redraw();
+    addEventListener('resize', redraw);
+    addEventListener('load', redraw);
+    document.fonts?.ready.then(redraw);
+    if ('ResizeObserver' in window)
+        new ResizeObserver(redraw).observe(document.body);
+    window.__redrawLeaders = redraw;
+}
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Entrances: 14px rise, staggered via --d set in markup.
+const rise = document.querySelectorAll('.rise');
+if (reduce || !('IntersectionObserver' in window)) {
+    rise.forEach((el) => el.classList.add('is-in'));
+}
+else {
+    const io = new IntersectionObserver((entries) => {
+        for (const e of entries)
+            if (e.isIntersecting) {
+                e.target.classList.add('is-in');
+                io.unobserve(e.target);
+            }
+    }, { rootMargin: '0px 0px -8% 0px' });
+    rise.forEach((el) => io.observe(el));
+}
+initLeaders();
+
+
+// Sortable tables: any <table data-sortable> whose header cells contain a
+// <button data-sort="text|num">. Keyboard-usable buttons; aria-sort updated.
+for (const table of document.querySelectorAll('table[data-sortable]')) {
+    const tbody = table.tBodies[0];
+    table.querySelectorAll('th button[data-sort]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const th = btn.closest('th');
+            const col = Array.from(th.parentElement.children).indexOf(th);
+            const asc = th.getAttribute('aria-sort') !== 'ascending';
+            table.querySelectorAll('th').forEach((h) => h.removeAttribute('aria-sort'));
+            th.setAttribute('aria-sort', asc ? 'ascending' : 'descending');
+            const num = btn.dataset.sort === 'num';
+            const key = (r) => {
+                const c = r.cells[col];
+                const v = c.dataset.value ?? c.textContent ?? '';
+                return num ? parseFloat(v.replace(/,/g, '')) : v.toLowerCase();
+            };
+            // the "no results" row has one cell: it stays out of the sort, at the end
+            const empty = tbody.querySelector('[data-dsx-empty]');
+            const rows = Array.from(tbody.rows).filter((r) => r !== empty).sort((a, b) => {
+                const x = key(a), y = key(b);
+                return (x < y ? -1 : x > y ? 1 : 0) * (asc ? 1 : -1);
+            });
+            tbody.append(...rows);
+            if (empty) tbody.append(empty);
+        });
+    });
+}
+
+// Citation copy buttons: copy the plain text of the citation next to them.
+document.querySelectorAll('[data-cite-copy]').forEach((b) => b.addEventListener('click', async () => {
+    const text = b.parentElement.querySelector('[data-cite]').textContent.trim();
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; }
+    catch { b.textContent = 'Select and copy'; }
+    setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+}));
+
+// Dataset search + live autocomplete recommendations.
+// Suggestions use the same catalog-backed rows as the existing dataset table.
+const dsxQ = document.querySelector('[data-dsx-q]');
+
+if (dsxQ) {
+    const rows = Array.from(document.querySelectorAll('[data-dsx-row]'));
+    const empty = document.querySelector('[data-dsx-empty]');
+    const count = document.querySelector('[data-dsx-count]');
+    const suggestions = document.querySelector('#dsx-suggestions');
+    const allBtn = document.querySelector('[data-dsx-all]');
+    const LIMIT = 5;
+    let expanded = false;
+    let matches = [];
+    let activeIndex = -1;
+
+    const titleOf = (row) => row.querySelector('td a')?.textContent.trim() || '';
+
+    const closeSuggestions = () => {
+        suggestions.hidden = true;
+        suggestions.replaceChildren();
+        dsxQ.setAttribute('aria-expanded', 'false');
+        dsxQ.removeAttribute('aria-activedescendant');
+        activeIndex = -1;
+    };
+
+    const apply = () => {
+        const words = dsxQ.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+        let shown = 0;
+
+        const searching = words.length > 0;
+        let matched = 0;
+        for (const row of document.querySelectorAll('[data-dsx-row]')) {   // current (sorted) order
+            const searchable = row.dataset.search || '';
+            const hit = words.every((word) => searchable.includes(word));
+            if (hit) matched++;
+            // without a search the table shows the first five, unless expanded
+            const visible = hit && (searching || expanded || matched <= LIMIT);
+            row.hidden = !visible;
+            if (visible) shown++;
+        }
+
+        if (empty) empty.hidden = shown > 0;
+        if (count) count.textContent = searching ? `${shown} of ${rows.length} datasets match` : `Showing ${shown} of ${rows.length} datasets`;
+        if (allBtn) allBtn.parentElement.hidden = searching || rows.length <= LIMIT;
+    };
+
+    const renderSuggestions = () => {
+        const query = dsxQ.value.trim().toLowerCase();
+        closeSuggestions();
+        matches = [];
+        if (!query) return;
+
+        matches = rows
+            .map((row) => ({
+                row,
+                title: titleOf(row),
+                searchable: row.dataset.search || '',
+                theme: row.dataset.theme || ''
+            }))
+            // Match the beginning of every dataset title for any letter A-Z.
+            // Return every matching dataset; do not cap the recommendation list.
+            .filter((item) => item.searchable.includes(query))
+            .sort((a, b) => Number(!a.title.toLowerCase().startsWith(query)) - Number(!b.title.toLowerCase().startsWith(query)) || Number(!a.title.toLowerCase().includes(query)) - Number(!b.title.toLowerCase().includes(query)) || a.title.localeCompare(b.title))
+            .slice(0, 6);
+
+        if (!matches.length) {
+            const message = document.createElement('div');
+            message.className = 'dsx-suggestion-empty';
+            message.textContent = 'No matching datasets found';
+            suggestions.append(message);
+        } else {
+            matches.forEach((item, index) => {
+                const option = document.createElement('button');
+                option.type = 'button';
+                option.className = 'dsx-suggestion';
+                option.id = `dsx-option-${index}`;
+                option.setAttribute('role', 'option');
+                option.setAttribute('aria-selected', 'false');
+                option.dataset.suggestionIndex = String(index);
+
+                const title = document.createElement('span');
+                title.className = 'dsx-suggestion-title';
+                title.textContent = item.title;
+
+                const meta = document.createElement('span');
+                meta.className = 'dsx-suggestion-meta';
+                meta.textContent = item.theme;
+
+                option.append(title, meta);
+                suggestions.append(option);
+            });
+        }
+
+        suggestions.hidden = false;
+        dsxQ.setAttribute('aria-expanded', 'true');
+    };
+
+    const selectSuggestion = (index) => {
+        const item = matches[index];
+        const link = item?.row.querySelector('td a');
+        if (link?.href) window.location.href = link.href;
+    };
+
+    dsxQ.addEventListener('input', () => {
+        apply();
+        renderSuggestions();
+    });
+
+    dsxQ.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            closeSuggestions();
+            return;
+        }
+        if (suggestions.hidden || !matches.length) return;
+
+        if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            activeIndex = Math.min(activeIndex + 1, matches.length - 1);
+        } else if (event.key === 'ArrowUp') {
+            event.preventDefault();
+            activeIndex = activeIndex <= 0 ? 0 : activeIndex - 1;
+        } else if (event.key === 'Enter' && activeIndex >= 0) {
+            event.preventDefault();
+            selectSuggestion(activeIndex);
+            return;
+        } else {
+            return;
+        }
+
+        suggestions.querySelectorAll('[role="option"]').forEach((option, index) => {
+            option.setAttribute('aria-selected', String(index === activeIndex));
+        });
+        dsxQ.setAttribute('aria-activedescendant', `dsx-option-${activeIndex}`);
+        suggestions.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' });
+    });
+
+    suggestions.addEventListener('click', (event) => {
+        const option = event.target.closest('[data-suggestion-index]');
+        if (option) selectSuggestion(Number(option.dataset.suggestionIndex));
+    });
+
+    document.addEventListener('click', (event) => {
+        if (!event.target.closest('.dsx-autocomplete')) closeSuggestions();
+    });
+
+    allBtn?.addEventListener('click', () => {
+        expanded = !expanded;
+        document.querySelector('[data-dsx-all-label]').textContent = expanded ? 'Show the first five' : `Show all ${rows.length} datasets`;
+        allBtn.querySelector('.btn-arrow').textContent = expanded ? '↑' : '↓';
+        apply();
+    });
+    document.querySelectorAll('[data-dsx-try]').forEach((b) => b.addEventListener('click', () => {
+        dsxQ.value = b.dataset.dsxTry;
+        apply();
+        renderSuggestions();
+        dsxQ.focus();
+    }));
+    // re-apply the five-row limit after the table is sorted
+    const tbody = rows[0]?.parentElement;
+    if (tbody) new MutationObserver(() => apply()).observe(tbody, { childList: true });
+    // "/" jumps to the search box
+    document.addEventListener('keydown', (e) => {
+        if (e.key === '/' && !/input|textarea|select/i.test(document.activeElement?.tagName ?? '')) { e.preventDefault(); dsxQ.focus(); }
+    });
+    apply();
+
+    const q = new URLSearchParams(location.search).get('q');
+    if (q) {
+        dsxQ.value = q;
+        apply();
+        renderSuggestions();
+    }
+}
+
+    </script></body></html>
